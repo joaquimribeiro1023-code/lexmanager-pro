@@ -27,7 +27,7 @@ async function ambiente(executar:(ctx:{chamar:(metodo:string,rota:string,papel:P
    return [papel?[{id:Number(params[0]),escritorio_id:10,nome:papel+' Silva',email:`${papel.toLowerCase()}@example.invalid`,papel,sessao_versao:0,email_verificado_em:'2026-10-30'}]:[],[]];
   }
   if(sql.startsWith('SELECT status,data_fim FROM assinaturas'))return [[{status:'ATIVA',data_fim:null}],[]];
-  if(sql.startsWith('SELECT nome FROM escritorios')){if(opcoes.escritorioFalha)throw new Error('falha simulada');return [[{nome:'Escritório Joaquim'}],[]];}
+  if(sql.startsWith('SELECT nome FROM escritorios')){if(opcoes.escritorioFalha)throw new Error('falha simulada');return [[{nome:'Escritório Exemplo'}],[]];}
   if(sql.startsWith('SELECT nome,ativo,tipo FROM clientes'))return [opcoes.documentoEmUso&&!sql.includes('id<>?')?[opcoes.documentoEmUso]:[],[]];
   if(sql.startsWith('SELECT id FROM escritorios'))return [[{id:10}],[]];
   if(sql.startsWith('UPDATE clientes t SET')||sql.startsWith('INSERT INTO clientes')||sql.startsWith('INSERT INTO auditoria'))return [{affectedRows:1,insertId:99},[]];
@@ -90,7 +90,7 @@ test('/auth/me informa o escritório da conta e não falha se o nome não puder 
  await ambiente(async({chamar})=>{
   const r=await chamar('GET','/auth/me','FINANCEIRO');
   assert.equal(r.status,200);const s=await r.json();
-  assert.equal(s.papel,'FINANCEIRO');assert.equal(s.escritorioNome,'Escritório Joaquim');
+  assert.equal(s.papel,'FINANCEIRO');assert.equal(s.escritorioNome,'Escritório Exemplo');
  });
  await ambiente(async({chamar})=>{
   const r=await chamar('GET','/auth/me','ADMIN');

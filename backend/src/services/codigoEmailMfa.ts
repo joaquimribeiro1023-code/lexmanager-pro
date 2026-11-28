@@ -2,7 +2,7 @@ import {createHash,randomBytes,randomInt,timingSafeEqual} from 'node:crypto';
 import {rows} from '../config/database.js';
 import {enviarTexto,emailConfigurado} from './email.js';
 
-// Verificação em duas etapas por e-mail (mesmas regras do painel do site Ribeiro Advocacia):
+// Verificação em duas etapas por e-mail (mesmas regras do painel administrativo do site institucional):
 // um código de 6 dígitos por conta, guardado só como hash e só na memória do servidor;
 // vale 10 minutos e uma única vez; 5 tentativas erradas descartam o código; um novo envio
 // só é aceito 60 segundos depois do anterior. Os erros também contam no bloqueio de segundo

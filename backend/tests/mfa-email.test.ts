@@ -41,7 +41,7 @@ test('código por e-mail: uso único, 5 erros descartam, validade e intervalo de
  // Falha no envio não deixa código válido nem bloqueia nova tentativa.
  assert.equal(await servico.enviarCodigoEmail(10,'d@example.invalid','E',async()=>{throw Error('smtp');},t0),'falhou');
  assert.equal(await servico.enviarCodigoEmail(10,'d@example.invalid','E',remetente,t0+1),'enviado');
- assert.equal(servico.mascararEmail('joaquim@gmail.com'),'j******@gmail.com');
+ assert.equal(servico.mascararEmail('fulano@gmail.com'),'f*****@gmail.com');
  assert.ok(!caixa.join('').includes('undefined'));
 });
 

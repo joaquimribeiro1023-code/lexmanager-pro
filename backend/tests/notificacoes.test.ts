@@ -79,7 +79,7 @@ test('sem itens não há e-mail',()=>{
 });
 
 test('resumo lista prazos vencidos, de hoje e futuros com urgência no assunto',()=>{
-  const r=montarResumo('Paulo Ribeiro',{
+  const r=montarResumo('Paulo Souza',{
     prazos:[
       {titulo:'Embargos de declaração',data_final:'2026-10-27 18:00:00',numero:'0004321-98.2023.8.16.0014'},
       {titulo:'Contestação',data_final:'2026-10-29 18:00:00',numero:'0001234-56.2024.8.16.0001'},

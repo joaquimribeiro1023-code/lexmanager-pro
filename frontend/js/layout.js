@@ -53,7 +53,7 @@ function lerFavoritos(u){
  catch{return [];}
 }
 function gravarFavoritos(u,lista){try{localStorage.setItem(chaveFavoritos(u),JSON.stringify(lista.slice(0,MAX_FAVORITOS)));}catch{}}
-// "Administrador · Escritório joaquim": deixa claro em qual conta e escritório a pessoa está.
+// "Administrador · Escritório Exemplo": deixa claro em qual conta e escritório a pessoa está.
 function descricaoConta(u){return [typeof rotulo==='function'?rotulo(u.papel):u.papel,u.escritorioNome].filter(Boolean).join(' · ');}
 function montarSidebar(ativo){
  const u=usuarioAtual();if(!u)return;
