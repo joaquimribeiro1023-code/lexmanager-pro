@@ -1,0 +1,9 @@
+{
+    "liveServer.settings.port": 5502,
+    "liveServer.settings.root": "/frontend",
+    "liveServer.settings.proxy": {
+        "enable": true,
+        "baseUri": "/api/v1",
+        "proxyUri": "http://127.0.0.1:3002/api/v1"
+    }
+}

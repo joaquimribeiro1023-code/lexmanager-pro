@@ -1,0 +1,26 @@
+LEXMANAGER — INÍCIO RÁPIDO (01/11/2026)
+
+1. Leia README.md para instalação e atualização do banco.
+2. O arquivo de configuração usado é backend/.env. Não sobrescreva um arquivo
+   existente; .env2 não é carregado automaticamente.
+3. No terminal, dentro de backend:
+       npm ci
+       npm run diagnosticar
+       npm run check
+       npm run dev
+4. Abra http://localhost:3001/login.html.
+   Novos cadastros exigem confirmação de e-mail antes do login no fluxo normal.
+   A resposta pública de cadastro é genérica, inclusive para e-mail já usado.
+
+BANCO NOVO: use npm run migrar -- --instalar com conta de migração.
+BANCO EXISTENTE: faça backup e siga a seção de migrações do README.
+Não execute instaladores ou migrações legadas sem conferir essa orientação.
+
+PUBLICAÇÃO: docs/DEPLOY_PRODUCAO.md.
+MFA: docs/RECUPERACAO_MFA.md.
+COBRANÇA: docs/COBRANCA_E_CONCILIACAO.md.
+OPERAÇÃO: docs/OPERACAO_E_ATENDIMENTO.md.
+
+A publicação depende de servidor/domínio HTTPS e envio real de e-mail.
+Dados da empresa e preços permanecem para configurar quando forem definidos.
+Não compartilhe .env, arquivos de segredos, documentos privados ou backups.

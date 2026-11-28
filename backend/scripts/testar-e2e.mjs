@@ -1,0 +1,10 @@
+import {readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const tests=readdirSync(join(root,'tests')).filter(name=>name.startsWith('e2e-')&&name.endsWith('.test.mjs')).map(name=>join(root,'tests',name));
+if(!tests.length)throw Error('Nenhum teste E2E encontrado.');
+const result=spawnSync(process.execPath,['--test','--test-concurrency=1',...tests],{cwd:root,stdio:'inherit'});
+if(result.error)throw result.error;
+process.exitCode=result.status??1;

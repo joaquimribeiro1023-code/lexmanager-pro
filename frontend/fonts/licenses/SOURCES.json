@@ -1,0 +1,29 @@
+[
+  {
+    "family": "DM Sans",
+    "license": "SIL Open Font License 1.1",
+    "file": "DM-Sans-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc/ofl/dmsans/OFL.txt",
+    "repository_commit": "2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc",
+    "retrieved_on": "2026-11-02",
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+  },
+  {
+    "family": "Manrope",
+    "license": "SIL Open Font License 1.1",
+    "file": "Manrope-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc/ofl/manrope/OFL.txt",
+    "repository_commit": "2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc",
+    "retrieved_on": "2026-11-02",
+    "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+  },
+  {
+    "family": "Cormorant Garamond",
+    "license": "SIL Open Font License 1.1",
+    "file": "Cormorant-Garamond-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc/ofl/cormorantgaramond/OFL.txt",
+    "repository_commit": "2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc",
+    "retrieved_on": "2026-11-02",
+    "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Meu perfil — LexManager</title>
+ <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css">
+ <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+ <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><link rel="stylesheet" href="css/temis.css">
+</head>
+<body data-title="Meu perfil" data-page="perfil">
+<div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main">
+ <header class="topbar" id="topbar-root"></header><div class="content">
+ <section class="page-head"><div><div class="eyebrow">MINHA CONTA</div><h1>Meu perfil</h1><p>Confira seu acesso, sua senha e a segurança da conta.</p></div></section>
+ <div class="cols cols-even">
+  <section class="panel"><div class="panel-head"><h3>Dados da conta</h3></div><div class="panel-body" id="perfil-info">Carregando...</div></section>
+  <section class="panel"><div class="panel-head"><h3>Alterar senha</h3></div><div class="panel-body">
+   <form id="senha-form" method="post">
+    <div class="field"><label for="atual">Senha atual</label><input type="password" autocomplete="current-password" name="senhaAtual" id="atual" required></div>
+    <div class="field"><label for="nova">Nova senha (mínimo 12 caracteres)</label><input minlength="12" type="password" autocomplete="new-password" id="nova" name="novaSenha" required></div>
+    <button type="submit" class="btn btn-primary">Atualizar senha</button>
+   </form>
+  </div></section>
+ </div>
+ <section class="panel" id="painel-avisos" style="margin:20px" hidden>
+  <div class="panel-head"><h3>Avisos por e-mail</h3></div><div class="panel-body">
+   <label class="aviso-opcao"><input type="checkbox" id="avisos-email"><span>Receber um resumo diário (dias úteis) com meus prazos, compromissos e tarefas próximos do vencimento.</span></label>
+   <p class="muted" id="avisos-nota" style="margin:8px 0 0;font-size:12px">O resumo não inclui nome de cliente nem descrição do caso. É um lembrete de apoio e não substitui a conferência dos prazos nos autos.</p>
+  </div>
+ </section>
+ <section class="panel" id="seguranca" style="margin:20px">
+  <div class="panel-head"><h3>Segurança da conta</h3></div><div class="panel-body">
+   <p id="mfa-status" role="status">Verificando a autenticação em duas etapas...</p>
+   <p id="mfa-orientacao-admin" class="notice" hidden>Sua conta pode gerenciar a equipe e os acessos dos clientes. Ative a verificação em duas etapas para proteger essas permissões. Você usará a senha e um código do aplicativo autenticador ao entrar.</p>
+   <p id="mfa-recuperado" class="notice" hidden>Seu acesso foi recuperado e as sessões anteriores foram encerradas. O MFA continua ativo. Se perdeu o aparelho, use outro código guardado em “Trocar ou desativar autenticador” e configure um novo autenticador após entrar novamente.</p>
+   <div id="mfa-acoes" class="page-head-actions">
+    <button type="button" id="ativar-mfa" class="btn btn-light" hidden>Ativar verificação em duas etapas</button>
+    <button type="button" id="renovar-codigos-mfa" class="btn btn-light" hidden>Gerar novos códigos de recuperação</button>
+    <button type="button" id="desativar-mfa" class="btn btn-light" hidden>Trocar ou desativar autenticador</button>
+    <button type="button" id="revogar-sessoes" class="btn btn-light">Desconectar todos os dispositivos</button>
+   </div>
+   <div id="mfa-email" class="mfa-metodo" hidden>
+    <h4>Código por e-mail</h4>
+    <p id="mfa-email-status" role="status">Verificando...</p>
+    <p class="help">Depois da senha, enviamos um código de 6 dígitos para o seu e-mail. Ele vale 10 minutos e funciona uma vez. Pode ser usado sozinho ou junto com o aplicativo autenticador; nesse caso, qualquer um dos dois códigos libera a entrada.</p>
+    <div class="page-head-actions">
+     <button type="button" id="ativar-mfa-email" class="btn btn-light" hidden>Ativar código por e-mail</button>
+     <button type="button" id="desativar-mfa-email" class="btn btn-light" hidden>Desativar código por e-mail</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="panel" id="codigos-recuperacao-painel" style="margin:20px" hidden>
+  <div class="panel-head"><h3>Guarde seus códigos de recuperação</h3></div><div class="panel-body">
+   <p id="codigos-recuperacao-mensagem" role="status"></p>
+   <p>Estes códigos aparecem uma única vez. Guarde-os em um gerenciador de senhas ou em local privado separado do celular. Cada código permite um acesso e continua exigindo sua senha.</p>
+   <div class="field"><label for="codigos-recuperacao">Códigos de uso único</label><textarea id="codigos-recuperacao" readonly rows="10" autocomplete="off" spellcheck="false"></textarea></div>
+   <button type="button" id="baixar-codigos-mfa" class="btn btn-light">Baixar códigos em arquivo</button>
+   <p><label><input type="checkbox" id="codigos-mfa-guardados"> Guardei os códigos em local seguro.</label></p>
+   <button type="button" id="concluir-codigos-mfa" class="btn btn-primary" disabled>Continuar para o login</button>
+  </div>
+ </section>
+ </div>
+</main></div>
+<div id="toast-root" class="toast-root"></div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/perfil.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Detalhes do processo — Portal LexManager</title>
+ <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/portal.css">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><link rel="stylesheet" href="css/temis.css"></head>
+<body>
+ <header class="client-top">
+  <a href="portal.html" class="client-brand"><img src="img/logo-temis.svg" alt="" width="34" height="34"><span class="client-brand-name">LexManager <span>Portal</span></span></a>
+  <div class="client-user"><span id="portal-user"></span><button type="button" id="portal-sair">Sair</button></div>
+ </header>
+ <main class="client-main">
+  <a class="portal-back" href="portal.html">← Voltar aos meus processos</a>
+  <div class="eyebrow">PORTAL DO CLIENTE / MEUS PROCESSOS</div>
+  <h1 class="portal-title">Detalhes do processo</h1>
+  <p class="client-note">Informações vinculadas ao seu processo, com documentos e compromissos autorizados.</p>
+  <section class="panel portal-summary" id="portal-detalhe"><p class="portal-loading">Carregando detalhes do processo...</p></section>
+  <div class="portal-detail-panels" id="portal-processo-secoes" hidden>
+   <section class="panel portal-panel">
+    <div class="panel-head"><h3>Compromissos futuros</h3><a href="portal.html#secao-compromissos">Todos os compromissos →</a></div>
+    <ul class="portal-list" id="portal-processo-agenda"></ul>
+   </section>
+   <section class="panel portal-panel">
+    <div class="panel-head"><h3>Documentos disponíveis</h3><a href="portal.html#secao-documentos">Todos os documentos →</a></div>
+    <ul class="portal-list" id="portal-processo-documentos"></ul>
+   </section>
+  </div>
+  <div class="notice portal-notice">O portal não exibe observações internas nem documentos que o escritório não tenha autorizado compartilhar.</div>
+ </main>
+ <div id="toast-root" class="toast-root"></div>
+ <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/portal-comum.js"></script><script src="js/portal-processo.js"></script>
+</body></html>

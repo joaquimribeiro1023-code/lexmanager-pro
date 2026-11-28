@@ -1,0 +1,13 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$LEX_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 12MB
+    }
+    reverse_proxy app:3001
+    header Strict-Transport-Security "max-age=31536000"
+    # No access log: activation/verification URLs may contain private tokens.
+}

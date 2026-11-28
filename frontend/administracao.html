@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc"><title>Administração — LexManager Pro</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><link rel="stylesheet" href="css/temis.css"></head><body data-page="administracao" data-title="Administração">
+<div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main"><header class="topbar" id="topbar-root"></header>
+<div class="content admin-content">
+ <section class="page-head admin-heading">
+  <div><div class="eyebrow">WORKSPACE / GESTÃO DO ESCRITÓRIO</div><h1>Administração</h1><p>Gerencie os acessos, acompanhe a operação e personalize seu escritório em um só lugar.</p></div>
+  <div class="page-head-actions"><button id="admin-refresh" class="btn btn-light" type="button">↻ Atualizar</button><a class="btn btn-primary" href="aprovacoes.html">Analisar solicitações →</a></div>
+ </section>
+ <div id="admin-error" class="notice admin-error" role="alert" hidden></div>
+ <section class="admin-hero" aria-label="Resumo do escritório"><div><span class="admin-hero-kicker">SEU ESCRITÓRIO</span><h2 id="escritorio-titulo">Carregando escritório…</h2><p>Visão administrativa, equipe, segurança e configurações.</p></div><div class="admin-hero-side"><span class="admin-subscription" id="admin-plano">Plano —</span><span id="admin-sub-status">Status da assinatura</span></div></section>
+ <section class="admin-stat-grid" id="admin-stats" aria-label="Indicadores"><div class="admin-stat"><small>Carregando indicadores…</small></div></section>
+ <div class="admin-columns">
+  <div class="admin-col">
+  <section class="panel admin-panel"><div class="panel-head"><div><h3>Solicitações de acesso</h3><span>Cadastros que aguardam sua decisão</span></div><a href="aprovacoes.html" class="panel-link">Gerenciar →</a></div><div id="admin-requests" class="admin-list"><div class="loading">Carregando…</div></div></section>
+  <section class="panel admin-panel"><div class="panel-head"><div><h3>Configurações do escritório</h3><span>Dados gerais e recursos de administração</span></div></div>
+   <form id="office-form" class="admin-form"><label for="office-name">Nome do escritório</label><div class="admin-form-row"><input id="office-name" name="nome" minlength="3" maxlength="180" required autocomplete="organization" placeholder="Nome do escritório"><button id="office-save" class="btn btn-primary" type="submit">Salvar</button></div><p class="admin-help">A alteração será registrada na auditoria. O documento de cadastro permanece inalterado.</p></form>
+   <div class="admin-action-links"><a href="portal-admin.html">Portal dos clientes <span>↗</span></a><a href="assinatura.html">Plano e assinatura <span>↗</span></a><a href="perfil.html">Segurança da minha conta <span>↗</span></a><button type="button" id="exportar-dados">Exportar dados do escritório (JSON) <span>↓</span></button><button type="button" id="exportar-arquivos">Baixar dados e documentos (.tar.gz) <span>↓</span></button></div>
+   <p class="admin-help">A exportação com documentos inclui um manifesto que identifica arquivos ausentes ou indisponíveis. Guarde o arquivo baixado em local privado.</p>
+  </section>
+  </div>
+  <div class="admin-col">
+  <section class="panel admin-panel"><div class="panel-head"><div><h3>Equipe e permissões</h3><span>Usuários recentes do escritório</span></div><a href="usuarios.html" class="panel-link">Ver equipe →</a></div><div id="admin-team" class="admin-list"><div class="loading">Carregando…</div></div></section>
+  <section class="panel admin-panel"><div class="panel-head"><div><h3>Atividade administrativa</h3><span>Registros recentes de auditoria</span></div><a href="auditoria.html" class="panel-link">Ver histórico →</a></div><div id="admin-activity" class="admin-list"><div class="loading">Carregando…</div></div></section>
+  </div>
+ </div>
+ <p class="admin-footnote">Somente administradores autorizados podem acessar estas informações. As ações respeitam o escritório da sessão.</p>
+</div></main></div><div id="toast-root" class="toast-root"></div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/administracao.js"></script>
+</body></html>

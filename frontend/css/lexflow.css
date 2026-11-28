@@ -1,0 +1,112 @@
+/* LexManager 2026 — identidade visual própria de SaaS jurídico.
+   Layout original de referência não foi disponibilizado em HTML renderizável. */
+:root{
+ --navy:#121f3c;--navy-2:#203357;--accent:#777ff2;--accent-dark:#5157c8;
+ --paper:#f6f8fc;--paper-2:#edf1fa;--white:#fff;--ink:#222c46;
+ --muted:#78849c;--line:#e7eaf2;--good:#16977b;--bad:#cf566c;
+ --shadow:0 8px 34px rgba(31,44,91,.045);
+}
+html,body{background:var(--paper);color:var(--ink)}
+.app-shell{background:#f6f8fc}
+.app-shell .sidebar{background:#111b33;background-image:radial-gradient(circle at 0 0,#29366b55,transparent 48%);border-right:1px solid #273252;box-shadow:10px 0 40px rgba(12,24,58,.08)}
+.app-shell .sidebar-brand{height:86px;border-bottom:1px solid #ffffff12;color:white}
+.app-shell .sidebar-brand .brand-name b{color:#b6b9ff}
+.app-shell .mark{background:#777ff221;border-color:#777ff25a;color:#c6c9ff;border-radius:13px}
+.app-shell .brand-sub{color:#9da8c5}
+.app-shell .nav-group{color:#8292b7;font-size:10px;letter-spacing:.13em;padding-top:9px}
+.app-shell .nav-item{color:#b9c6e1;border-radius:11px;font-weight:600;letter-spacing:-.008em}
+.app-shell .nav-item:hover{color:#fff;background:#ffffff13}
+.app-shell .nav-item.active{background:linear-gradient(92deg,#5b64cf,#525dc4);box-shadow:inset 3px 0 #d9dcff,0 8px 18px rgba(7,13,36,.17);color:#fff}
+.app-shell .nav-item.active .nav-active-dot{background:#dfe1ff}
+.app-shell .nav-icon{opacity:.94}
+.app-shell .sidebar-promo{background:linear-gradient(132deg,#2e3d80,#202e5a);border:1px solid #7580b735;color:#e6e7ff;min-height:114px}
+.app-shell .sidebar-promo .promo-icon{color:#d0d2ff}
+.app-shell .sidebar-promo .promo-rule{background:#adb2ff}
+.app-shell .sidebar-bottom{border-color:#ffffff1d}
+.app-shell .avatar{background:#777ff238;color:#dadcff;border-radius:12px}
+.app-shell .topbar{height:76px;background:#ffffffed;box-shadow:none;border-bottom:1px solid #e6eaf3}
+.app-shell .top-user,.app-shell .top-user-meta strong{color:#2b3653}
+.app-shell .top-avatar{background:#e8eaff;color:#4f5ac2;border:1px solid #d9defe}
+.app-shell .global-search{background:#f6f8fd;border-color:#e7eaf2;border-radius:12px}
+.app-shell .global-search:focus-within{border-color:#777ff2}
+.app-shell .content{max-width:1600px;padding-top:34px}
+.app-shell .page-head h1{color:#1f2a45;letter-spacing:-.045em;font-weight:800;font-size:30px}
+.app-shell .page-head p{color:#75839b;font-size:13px}
+.app-shell .eyebrow{color:#7a83b8}
+.app-shell .panel,.app-shell .kpi,.app-shell .admin-stat{background:#fff;border:1px solid #e9ecf3;box-shadow:var(--shadow);border-radius:16px}
+.app-shell .panel-head{border-bottom:1px solid #eff1f6}
+.app-shell .panel-head h3{color:#222f4d;font-size:14px}
+.app-shell .panel-link{color:#5d64cd}
+.app-shell .btn{border-radius:11px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.app-shell .btn-primary{background:#606ad4;color:white}
+.app-shell .btn-primary:hover{background:#4a55bd;box-shadow:0 6px 16px #5766c539}
+.app-shell .btn-gold{background:#636ad8;color:white}
+.app-shell .btn-gold:hover{background:#515aca}
+.app-shell .btn-light{background:#fff;border-color:#e0e6f1;color:#3e4e70}
+.app-shell .btn-light:hover{background:#f7f8ff}
+.app-shell .kpi strong{color:#27355a}
+.app-shell .kpi small{color:#6e7c95}
+.app-shell .badge.ativo,.app-shell .badge.concluido,.app-shell .badge.pago{background:#e1f6ee;color:#08765b}
+.app-shell input:focus,.app-shell select:focus,.app-shell textarea:focus{border-color:#777ff2;box-shadow:0 0 0 3px #777ff226}
+.app-shell .flow-column{background:#f9faff;border-color:#edf0f8}
+.app-shell .quick-link{background:#f9faff;border-color:#edf0f7}
+.app-shell .quick-link span{color:#626bd9}
+.app-shell .dashboard-table th{background:#f8faff;color:#75829c}
+.app-shell .dashboard-table td{border-color:#f0f2f7}
+.app-shell .global-search input{background:transparent}
+.app-shell .pending-count-inline,.app-shell .pending-count{background:#e05c72;color:white}
+/* Centro de Administração */
+.admin-content{--admin-radius:16px}
+.admin-content .admin-heading{margin-bottom:26px}
+.admin-content .admin-heading h1{font-size:34px}
+.admin-hero{display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(115deg,#1c2854 0%,#343b83 62%,#6268b4 100%);color:#fff;padding:28px 32px;border-radius:19px;box-shadow:0 17px 34px #25347225;overflow:hidden;position:relative;margin-bottom:18px}
+.admin-hero:after{content:'';position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:24%;top:-164px;box-shadow:0 0 0 49px #ffffff07,0 0 0 105px #ffffff06;pointer-events:none}
+.admin-hero>div{position:relative;z-index:1}
+.admin-hero-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#c9ceff}
+.admin-hero h2{font-family:var(--display);font-size:27px;font-weight:800;letter-spacing:-.03em;margin:6px 0 3px;color:#fff}
+.admin-hero p{font-size:12px;color:#dce0ff;margin:0}
+.admin-hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;font-size:11px;color:#e7e9ff}
+.admin-subscription{padding:8px 12px;background:#ffffff24;border:1px solid #ffffff2b;border-radius:10px;font-weight:800;color:white}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.admin-stat{display:flex;min-height:124px;padding:20px 21px;flex-direction:column;align-items:flex-start;gap:6px;transition:transform .15s,box-shadow .15s}
+.admin-stat:hover{transform:translateY(-2px);box-shadow:0 12px 30px #30408018}
+.admin-stat small{font-size:11px;color:#667592;font-weight:700}
+.admin-stat strong{font-size:32px;line-height:1.25;font-family:var(--display);color:#233459}
+.admin-stat>span{margin-top:auto;font-size:10px;font-weight:800;color:#6772c7}
+.admin-stat-amber{border-top:3px solid #edbc69!important}.admin-stat-indigo{border-top:3px solid #8186ed!important}.admin-stat-mint{border-top:3px solid #57c2ad!important}.admin-stat-slate{border-top:3px solid #9ab0d1!important}
+.admin-columns{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-bottom:17px;align-items:start}
+.admin-panel{overflow:hidden}
+.admin-panel .panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 18px}
+.admin-panel .panel-head span{font-size:11px;color:#7d8ba3}
+.admin-list{padding:5px 20px 12px;min-height:100px}
+.admin-list-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #eff1f7}
+.admin-list-row:last-child{border-bottom:0}
+.admin-list-avatar{flex-shrink:0;width:35px;height:35px;border-radius:11px;background:#eceeff;color:#5f67c8;display:grid;place-items:center;font-weight:800;font-size:12px}
+.admin-list-avatar.warning{background:#fff0d9;color:#bd8b30}
+.admin-list-avatar.audit{background:#e7f7f1;color:#238a6c}
+.admin-list-info{min-width:0;flex:1}
+.admin-list-info strong{display:block;font-size:12px;color:#2b3858;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.admin-list-info small{display:block;margin-top:2px;color:#8896a9;font-size:10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.admin-row-arrow{padding:6px;color:#727bd6;font-size:17px}
+.admin-empty{color:#8a96aa;font-size:12px;padding:26px 8px;text-align:center}
+.admin-form{padding:20px 22px 12px}
+.admin-form label{margin-bottom:8px}
+.admin-form-row{display:flex;gap:9px;align-items:center}
+.admin-form-row input{min-width:0;flex:1}
+.admin-help{font-size:10px;color:#8a96ac;margin:10px 0 0}
+.admin-action-links{padding:8px 22px 19px;display:flex;flex-direction:column}
+.admin-action-links a{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#53617d;border-top:1px solid #eff1f6;padding:11px 2px}
+.admin-action-links a span{color:#7c84dd}
+.admin-action-links a:hover{color:#5a61d3}
+.admin-error{margin-bottom:15px;color:#a03e52;background:#fff3f5;border-color:#f2cbd3}
+.admin-footnote{text-align:center;font-size:10px;color:#9ba5b7;margin:26px 0}
+/* forms / authentication; stay within the LexManager brand */
+.auth-page .login-brand{background:radial-gradient(circle at 5% 0%,#3a447c 0,transparent 48%),linear-gradient(130deg,#19264e,#29336d)}
+.auth-page .login-brand .mark{background:#ffffff14;color:#e0e1ff}
+.auth-page .login-right{background:#f5f7fc}
+.auth-page .login-card h2{color:#242f54}
+.auth-page .login-card .auth-button{background:#606ad4;color:white}
+@media(max-width:1200px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.admin-columns{grid-template-columns:1fr}.admin-hero{padding:24px}.admin-hero h2{font-size:23px}}
+@media(max-width:640px){.admin-stat-grid{gap:10px}.admin-stat{padding:15px;min-height:112px}.admin-stat strong{font-size:27px}.admin-hero{flex-direction:column;align-items:flex-start}.admin-hero-side{align-items:flex-start;text-align:left}.admin-form-row{flex-direction:column;align-items:stretch}.admin-content .admin-heading h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.admin-stat,.app-shell .btn{transition:none}}

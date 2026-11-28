@@ -1,0 +1,193 @@
+name: lexmanager
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-app-image: &app-image
+  image: lexmanager-app:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: lexmanager_express
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_ROOT_HOST: "%"
+      TZ: America/Sao_Paulo
+    secrets:
+      - mysql_root_password
+      - mysql_app_password
+      - mysql_backup_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./deploy/mysql/01-users.sh:/docker-entrypoint-initdb.d/01-users.sh:ro
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$(cat /run/secrets/mysql_root_password)" mysql --protocol=TCP --host=127.0.0.1 -uroot -Nse "SELECT 1" >/dev/null']
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+    logging: *logging
+
+  migrate:
+    <<: *app-image
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: lexmanager_express
+      DB_USER: root
+      DB_PASSWORD_FILE: /run/secrets/mysql_root_password
+    command: [scripts/migrar.mjs, --instalar]
+    secrets: [mysql_root_password]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: *logging
+
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    volumes:
+      - clamav_data:/var/lib/clamav
+    networks: [scanner, outbound]
+    healthcheck:
+      test: [CMD-SHELL, "clamdscan --no-summary /etc/hostname >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 20s
+      start_period: 300s
+      retries: 5
+    logging: *logging
+
+  app:
+    <<: *app-image
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ./deploy/production.env
+    environment:
+      NODE_ENV: production
+      DEV_AUTO_VERIFY_EMAIL: "false"
+      LIMITE_FUNCIONARIOS_ATIVO: "true"
+      TRUST_PROXY: "1"
+      PORT: "3001"
+      TZ: America/Sao_Paulo
+      STORAGE_DIR: /app/backend/arquivos_privados
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: lexmanager_express
+      DB_USER: lexmanager_app
+      DB_PASSWORD_FILE: /run/secrets/mysql_app_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      MFA_ENCRYPTION_KEY_FILE: /run/secrets/mfa_encryption_key
+      SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+      RESEND_API_KEY_FILE: /run/secrets/resend_api_key
+      MP_ACCESS_TOKEN_FILE: /run/secrets/mp_access_token
+      MP_WEBHOOK_SECRET_FILE: /run/secrets/mp_webhook_secret
+      DATAJUD_API_KEY_FILE: /run/secrets/datajud_api_key
+      CLAMSCAN_PATH: /app/deploy/container/scan.sh
+    secrets:
+      - mysql_app_password
+      - jwt_secret
+      - mfa_encryption_key
+      - smtp_password
+      - resend_api_key
+      - mp_access_token
+      - mp_webhook_secret
+      - datajud_api_key
+    volumes:
+      - private_documents:/app/backend/arquivos_privados
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_healthy
+    networks: [web, database, scanner]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    healthcheck:
+      test: [CMD, node, /app/deploy/container/health.mjs]
+      interval: 30s
+      timeout: 10s
+      start_period: 45s
+      retries: 3
+    logging: *logging
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      LEX_DOMAIN: ${LEX_DOMAIN:?Preencha LEX_DOMAIN em deploy/production.env e use --env-file}
+      ACME_EMAIL: ${ACME_EMAIL:?Preencha ACME_EMAIL em deploy/production.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [web]
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: *logging
+
+networks:
+  database:
+    internal: true
+  scanner:
+    internal: true
+  web: {}
+  outbound: {}
+
+volumes:
+  mysql_data: {}
+  private_documents: {}
+  clamav_data: {}
+  caddy_data: {}
+  caddy_config: {}
+
+secrets:
+  mysql_root_password:
+    file: ./deploy/secrets/mysql_root_password.txt
+  mysql_app_password:
+    file: ./deploy/secrets/mysql_app_password.txt
+  mysql_backup_password:
+    file: ./deploy/secrets/mysql_backup_password.txt
+  jwt_secret:
+    file: ./deploy/secrets/jwt_secret.txt
+  mfa_encryption_key:
+    file: ./deploy/secrets/mfa_encryption_key.txt
+  smtp_password:
+    file: ./deploy/secrets/smtp_password.txt
+  resend_api_key:
+    file: ./deploy/secrets/resend_api_key.txt
+  mp_access_token:
+    file: ./deploy/secrets/mp_access_token.txt
+  mp_webhook_secret:
+    file: ./deploy/secrets/mp_webhook_secret.txt
+  datajud_api_key:
+    file: ./deploy/secrets/datajud_api_key.txt

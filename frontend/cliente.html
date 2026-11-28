@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#0f2740"><title>Ficha do cliente — LexManager</title>
+ <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/componentes.css"><link rel="stylesheet" href="css/temis.css"><link rel="stylesheet" href="css/cliente.css">
+ <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body data-page="cliente" data-title="Ficha do cliente">
+ <div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main"><header class="topbar" id="topbar-root"></header>
+ <div class="content ficha-content">
+  <a class="ficha-back" href="clientes.html">← Voltar aos clientes</a>
+  <section class="page-head"><div><div class="eyebrow">CARTEIRA / CLIENTES</div><h1>Ficha do cliente</h1><p>Dados de contato, informações internas e processos em um só lugar.</p></div><div class="page-head-actions"><button id="cliente-atualizar" type="button" class="btn btn-light">↻ Atualizar</button></div></section>
+  <div id="cliente-estado" role="status" aria-live="polite"><div class="loading">Carregando ficha do cliente…</div></div>
+  <div id="cliente-conteudo" hidden>
+   <section class="ficha-hero" aria-label="Identificação do cliente"><div class="ficha-identidade"><span class="ficha-avatar" id="cliente-iniciais" aria-hidden="true"></span><div><span class="ficha-kicker" id="cliente-tipo"></span><h2 id="cliente-nome"></h2><p id="cliente-documento"></p></div></div><div id="cliente-acoes" class="ficha-acoes"></div></section>
+   <div class="ficha-columns">
+    <div class="ficha-sidebar">
+     <section class="panel"><div class="panel-head"><h3>Dados do cadastro</h3></div><dl class="ficha-dados" id="cliente-dados"></dl></section>
+     <section class="panel"><div class="panel-head"><h3>Observações internas</h3></div><div class="panel-body ficha-texto" id="cliente-observacoes"></div></section>
+    </div>
+    <section class="panel ficha-processos"><div class="panel-head"><div><h3>Processos vinculados</h3><span id="cliente-processos-contador">Carregando…</span></div><a id="cliente-novo-processo" class="btn btn-primary btn-sm" href="processos.html?novo=1">+ Novo processo</a></div>
+     <div id="cliente-processos" aria-live="polite"></div><div id="cliente-processos-estado" role="status" aria-live="polite"></div><div class="ficha-paginacao"><button id="cliente-processos-mais" type="button" class="btn btn-light" hidden>Carregar mais processos ↓</button></div>
+    </section>
+   </div>
+   <p class="ficha-nota">A lista de processos respeita as permissões da sua conta e as restrições de sigilo.</p>
+  </div>
+ </div></main></div><div id="toast-root" class="toast-root"></div>
+ <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/cliente.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* Componentes visuais compartilhados: abas, cartões, listas com data, passos numerados.
+   Usado por Legislação, Dashboard, cadastros (processos, clientes, prazos, tarefas),
+   Calcular prazos e Consulta CNJ. */
+
+/* Abas */
+.leg-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #e7eef5;margin:4px 0 18px}
+.panel>.leg-tabs{margin:0;padding:6px 16px 0}
+.leg-tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:700;color:#627a94;cursor:pointer;border-radius:8px 8px 0 0}
+.leg-tab:hover{color:#193456;background:#f4f8fc}
+.leg-tab[aria-selected="true"]{color:#166ba9;border-bottom-color:#166ba9}
+.leg-tab .leg-count{display:inline-block;margin-left:6px;background:#e2f0ff;color:#1679d8;border-radius:99px;padding:1px 8px;font-size:11px}
+.leg-help{color:#627a94;margin:0 0 14px;line-height:1.5}
+
+/* Busca e atalhos */
+.leg-search{display:flex;gap:10px;align-items:center}
+.leg-search input{flex:1;font-size:15px;padding:12px 14px}
+.leg-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.leg-chip{border:1px solid #d7e3ef;background:#f9fbfe;color:#27355a;border-radius:99px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.leg-chip:hover,.leg-chip[aria-pressed="true"]{background:#166ba9;border-color:#166ba9;color:#fff}
+
+/* Alternar cartões / tabela */
+.leg-view{display:inline-flex;border:1px solid #d7e3ef;border-radius:9px;overflow:hidden}
+.leg-view button{background:#fff;border:0;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:#627a94;cursor:pointer}
+.leg-view button+button{border-left:1px solid #d7e3ef}
+.leg-view button[aria-pressed="true"]{background:#166ba9;color:#fff}
+
+/* Cartões */
+.leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#table-box>.leg-grid,.leg-pad{padding:16px}
+.leg-card{border:1px solid #e7eef5;border-radius:12px;padding:15px 16px;background:#fff;display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.leg-card:hover{box-shadow:0 6px 18px #1d497b14}
+.leg-card h4{margin:0;color:#193456;font-size:15px}
+.leg-card .leg-ref{color:#627a94;font-size:12px;font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.leg-card p{margin:0;color:#3d4e68;font-size:13px;line-height:1.45;flex:1}
+.leg-card .leg-dispositivo{background:#fff6e3;color:#8a5a0b;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;align-self:flex-start}
+.leg-card-head{display:flex;gap:12px;align-items:flex-start}
+.leg-card-head>div:last-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.leg-meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:#627a94;font-size:12px}
+.leg-meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.leg-mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.leg-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.leg-actions a{font-size:13px;font-weight:700;color:#166ba9}
+
+/* Selos de urgência */
+.leg-selo{display:inline-block;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;background:#edf0f6;color:#5b6b82}
+.leg-selo.perigo{background:#ffe8e8;color:#c0393e}
+.leg-selo.alerta{background:#fff2de;color:#a8680c}
+.leg-selo.info{background:#e2f0ff;color:#1679d8}
+.leg-selo.ok{background:#dff7ed;color:#198561}
+
+/* Passos numerados */
+.leg-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;margin-bottom:6px}
+.leg-step label{display:flex;gap:8px;align-items:center}
+.leg-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#166ba9;color:#fff;font-size:12px;font-weight:800;flex:none}
+.leg-step-head{display:flex;align-items:center;gap:10px}
+.leg-step-head h3{margin:0}
+
+/* Ano e colunas */
+.leg-year{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.leg-year strong{font-size:20px;color:#193456;min-width:60px;text-align:center}
+.leg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+
+/* Lista com caixa de data (feriados, agenda, movimentações) */
+.leg-list{list-style:none;margin:0;padding:0;border:1px solid #e7eef5;border-radius:12px;overflow:hidden}
+.panel .leg-list.sem-borda{border:0;border-radius:0}
+.leg-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-top:1px solid #eef3f8}
+.leg-list li:first-child{border-top:0}
+.leg-list a.leg-linha{display:flex;gap:12px;align-items:flex-start;flex:1;color:inherit;text-decoration:none}
+.leg-date{min-width:54px;text-align:center;background:#f1f6fb;border-radius:8px;padding:4px 6px;font-weight:800;color:#193456;font-size:13px;line-height:1.2;flex:none}
+.leg-date small{display:block;font-weight:700;color:#627a94;font-size:10px;text-transform:uppercase}
+.leg-info{flex:1;min-width:0}
+.leg-info strong{display:block;color:#27355a;font-size:14px}
+.leg-info span{color:#627a94;font-size:12px}
+.leg-list li.leg-confirmar{background:#fffaf0}
+
+/* Resultado em destaque (Calcular prazos) */
+.leg-resultado{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #cfe4f7;background:#f4f9fe;border-radius:14px;padding:18px}
+.leg-resultado .leg-date{font-size:26px;min-width:90px;padding:10px;background:#fff;border:1px solid #cfe4f7}
+.leg-resultado .leg-date small{font-size:12px}
+.leg-resultado h4{margin:0 0 4px;color:#193456;font-size:17px}
+.leg-resultado p{margin:2px 0;color:#3d4e68}
+
+.leg-empty{padding:22px;text-align:center;color:#627a94;border:1px dashed #d7e3ef;border-radius:12px}
+#table-box>.leg-empty,.leg-pad>.leg-empty{margin:16px}
+.leg-rodape{display:flex;justify-content:flex-end;padding:0 16px 14px}
+.leg-form{border:1px solid #e7eef5;border-radius:12px;padding:16px;background:#f9fbfe;margin-top:16px}
+.leg-form h4{margin:0 0 10px;color:#193456}

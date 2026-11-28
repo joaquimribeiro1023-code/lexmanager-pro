@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legislação — LexManager</title><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/componentes.css"><link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><link rel="stylesheet" href="css/temis.css"></head><body data-page="legislacao" data-title="Legislação"><div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main"><header class="topbar" id="topbar-root"></header><div class="content"><section class="page-head"><div><div class="eyebrow">GESTÃO JURÍDICA / LEGISLAÇÃO</div><h1>Legislação</h1><p>Consulte normas, ligue-as aos seus processos e mantenha o calendário de feriados do escritório.</p></div></section>
+<div class="notice"><strong>Referência auxiliar:</strong> o texto oficial é o publicado no Diário Oficial. Confira a vigência e a redação atual do dispositivo antes de usá-lo.</div>
+
+<nav class="leg-tabs" role="tablist" aria-label="Seções da legislação">
+ <button class="leg-tab" role="tab" id="tab-normas" aria-controls="painel-normas" data-aba="normas">Consultar normas</button>
+ <button class="leg-tab" role="tab" id="tab-processo" aria-controls="painel-processo" data-aba="processo">Normas do processo<span class="leg-count" id="contagem-vinculos" hidden></span></button>
+ <button class="leg-tab" role="tab" id="tab-feriados" aria-controls="painel-feriados" data-aba="feriados">Feriados e expediente</button>
+ <button class="leg-tab pode-escrever" role="tab" id="tab-nova" aria-controls="painel-nova" data-aba="nova" hidden>+ Cadastrar norma</button>
+</nav>
+
+<section class="panel" role="tabpanel" id="painel-normas" aria-labelledby="tab-normas"><div class="panel-body">
+ <form id="form-busca" class="leg-search" role="search"><input id="busca-norma" maxlength="100" aria-label="Buscar norma" placeholder="Busque por nome, número ou assunto — ex.: CPC, 13.105, inquilinato"><button class="btn btn-primary" type="submit">Buscar</button></form>
+ <div class="leg-chips" aria-label="Atalhos de busca">
+  <button class="leg-chip" type="button" data-atalho="" aria-pressed="true">Todas</button>
+  <button class="leg-chip" type="button" data-atalho="Código">Códigos</button>
+  <button class="leg-chip" type="button" data-atalho="CPC">CPC</button>
+  <button class="leg-chip" type="button" data-atalho="CLT">CLT</button>
+  <button class="leg-chip" type="button" data-atalho="CDC">CDC</button>
+  <button class="leg-chip" type="button" data-atalho="feriado">Feriados</button>
+ </div>
+ <div id="lista-normas" aria-live="polite"></div>
+</div></section>
+
+<section class="panel" role="tabpanel" id="painel-processo" aria-labelledby="tab-processo" hidden><div class="panel-body">
+ <p class="leg-help">Registre quais leis e artigos fundamentam cada processo. Toda a equipe passa a ver a mesma base legal.</p>
+ <div class="leg-steps">
+  <div class="field leg-step"><label for="processo-sel"><span class="leg-num">1</span>Escolha o processo</label><select id="processo-sel"><option value="">Carregando...</option></select></div>
+ </div>
+ <form id="form-vinculo" class="leg-form pode-escrever" hidden><h4>Adicionar norma a este processo</h4><div class="leg-steps">
+  <div class="field leg-step"><label for="vinculo-norma"><span class="leg-num">2</span>Norma</label><select id="vinculo-norma" required></select></div>
+  <div class="field leg-step"><label for="vinculo-dispositivo"><span class="leg-num">3</span>Artigo (opcional)</label><input id="vinculo-dispositivo" maxlength="120" placeholder="Ex.: art. 219, parágrafo único"></div>
+  <div class="field leg-step"><label for="vinculo-obs">Observação (opcional)</label><input id="vinculo-obs" maxlength="500" placeholder="Por que esta norma é relevante"></div>
+ </div><button class="btn btn-primary" type="submit">Adicionar ao processo</button></form>
+ <div id="lista-vinculos" style="margin-top:16px" aria-live="polite"></div>
+</div></section>
+
+<section class="panel" role="tabpanel" id="painel-feriados" aria-labelledby="tab-feriados" hidden><div class="panel-body">
+ <div class="leg-year"><button class="btn btn-light btn-sm" type="button" id="ano-anterior" aria-label="Ano anterior">◀</button><strong id="ano-atual"></strong><button class="btn btn-light btn-sm" type="button" id="ano-seguinte" aria-label="Próximo ano">▶</button>
+  <label style="margin-left:12px"><input id="jf" type="checkbox"> Mostrar feriados da Justiça Federal</label></div>
+ <div class="leg-cols">
+  <div><h4>Feriados das leis federais</h4><p class="leg-help">Calculados automaticamente. Itens em amarelo dependem de lei local — confirme no seu foro.</p><div id="lista-feriados" aria-live="polite"></div></div>
+  <div><h4>Dias sem expediente do escritório</h4><p class="leg-help">Feriados estaduais e municipais e suspensões dos tribunais. O assistente de prazos usa esta lista.</p><div id="lista-dias" aria-live="polite"></div>
+   <form id="form-dia" class="leg-form pode-escrever" hidden><h4>Cadastrar dia sem expediente</h4><div class="field-grid">
+    <div class="field"><label for="dia-data">Data</label><input id="dia-data" type="date" required></div>
+    <div class="field"><label for="dia-abrangencia">Onde vale</label><input id="dia-abrangencia" maxlength="120" required placeholder="Ex.: TJPR - Comarca de Curitiba"></div>
+    <div class="field"><label for="dia-descricao">Motivo</label><input id="dia-descricao" maxlength="190" required placeholder="Ex.: Aniversário de Curitiba"></div>
+    <div class="field"><label for="dia-fundamento">Ato que determina</label><input id="dia-fundamento" maxlength="255" required placeholder="Ex.: Decreto Judiciário nº 123/2026"></div></div>
+    <button class="btn btn-primary" type="submit">Cadastrar</button></form>
+  </div>
+ </div>
+</div></section>
+
+<section class="panel" role="tabpanel" id="painel-nova" aria-labelledby="tab-nova" hidden><div class="panel-body">
+ <p class="leg-help">Use para leis estaduais, municipais ou atos que não estão no catálogo. A norma fica visível só para o seu escritório. A URN aparece na página da norma no LexML (campo "URN").</p>
+ <form id="form-norma"><div class="field-grid">
+  <div class="field"><label for="norma-tipo">Tipo</label><select id="norma-tipo"><option value="LEI">Lei</option><option value="LEI_COMPLEMENTAR">Lei complementar</option><option value="DECRETO">Decreto</option><option value="DECRETO_LEI">Decreto-lei</option><option value="RESOLUCAO">Resolução</option><option value="PROVIMENTO">Provimento</option><option value="PORTARIA">Portaria</option><option value="OUTRO">Outro</option></select></div>
+  <div class="field"><label for="norma-numero">Número</label><input id="norma-numero" maxlength="20" required placeholder="Ex.: 12.345"></div>
+  <div class="field"><label for="norma-data">Data da norma</label><input id="norma-data" type="date" required></div>
+  <div class="field"><label for="norma-apelido">Nome popular (opcional)</label><input id="norma-apelido" maxlength="80" placeholder="Ex.: Código Tributário do Paraná"></div>
+  <div class="field full"><label for="norma-resumo">Ementa ou resumo</label><input id="norma-resumo" maxlength="400" required></div>
+  <div class="field full"><label for="norma-urn">URN LEX</label><input id="norma-urn" maxlength="255" required placeholder="urn:lex:br;parana:estadual:lei:2010-01-01;12345"></div>
+  <div class="field full"><label for="norma-url">Link do texto oficial (opcional)</label><input id="norma-url" type="url" maxlength="300" placeholder="https://..."></div></div>
+  <button class="btn btn-primary" type="submit">Cadastrar norma</button></form>
+</div></section>
+</div></main></div><div id="toast-root" class="toast-root"></div><script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/legislacao.js"></script></body></html>

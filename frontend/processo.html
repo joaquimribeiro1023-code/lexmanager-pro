@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101f2e"><title>Ficha do processo — LexManager</title>
+  <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/componentes.css"><link rel="stylesheet" href="css/temis.css"><link rel="stylesheet" href="css/processo.css">
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body data-page="processos" data-title="Ficha do processo">
+  <div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main">
+    <header class="topbar" id="topbar-root"></header>
+    <div class="content processo-content">
+      <a class="processo-back" href="processos.html">← Voltar aos processos</a>
+      <section class="page-head">
+        <div><div class="eyebrow">GESTÃO JURÍDICA / PROCESSOS</div><h1 id="processo-titulo">Ficha do processo</h1><p>Dados do caso e registros vinculados em um só lugar.</p></div>
+        <div class="page-head-actions"><button id="processo-atualizar" class="btn btn-light" type="button">↻ Atualizar</button></div>
+      </section>
+      <div id="processo-estado" class="notice processo-erro" role="alert" hidden></div>
+      <section class="panel processo-resumo" id="processo-resumo" aria-label="Dados do processo" aria-live="polite"><div class="loading">Carregando processo…</div></section>
+      <div id="processo-conteudo" hidden>
+        <nav class="processo-atalhos" aria-label="Registros vinculados"><a href="#processo-prazos">Prazos</a><a href="#processo-agenda">Compromissos</a><a href="#processo-documentos">Documentos</a><a id="processo-legislacao" href="legislacao.html">Legislação vinculada ↗</a></nav>
+        <div class="processo-secoes">
+          <section class="panel processo-secao" id="processo-prazos" aria-labelledby="processo-prazos-titulo">
+            <div class="panel-head"><div><h2 id="processo-prazos-titulo">Prazos do processo</h2><span>Confira situação, vencimento e responsável</span></div><a id="processo-novo-prazo" class="btn btn-light btn-sm" hidden>+ Novo prazo</a></div>
+            <div id="processo-prazos-lista" aria-live="polite"><div class="loading">Carregando prazos…</div></div>
+          </section>
+          <section class="panel processo-secao" id="processo-agenda" aria-labelledby="processo-agenda-titulo">
+            <div class="panel-head"><div><h2 id="processo-agenda-titulo">Compromissos</h2><span>Audiências, reuniões e diligências</span></div><a id="processo-novo-compromisso" class="btn btn-light btn-sm" hidden>+ Novo compromisso</a></div>
+            <div id="processo-agenda-lista" aria-live="polite"><div class="loading">Carregando compromissos…</div></div>
+          </section>
+          <section class="panel processo-secao processo-secao-documentos" id="processo-documentos" aria-labelledby="processo-documentos-titulo">
+            <div class="panel-head"><div><h2 id="processo-documentos-titulo">Documentos vinculados</h2><span>Arquivos acessíveis ao seu perfil</span></div><a id="processo-gerenciar-documentos" class="btn btn-light btn-sm">Gerenciar documentos ↗</a></div>
+            <div id="processo-documentos-lista" aria-live="polite"><div class="loading">Carregando documentos…</div></div>
+          </section>
+        </div>
+        <p class="processo-nota">As listas exibem os registros mais recentes primeiro. Prazos processuais exigem conferência jurídica.</p>
+      </div>
+    </div>
+  </main></div>
+  <div id="toast-root" class="toast-root"></div>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/processo.js"></script>
+</body>
+</html>

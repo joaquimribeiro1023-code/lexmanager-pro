@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efeee9">
+  <meta name="description" content="LexManager Pro: processos, prazos em dias úteis, honorários e portal do cliente para escritórios de advocacia. O escritório vê tudo; o cliente, só o que é dele.">
+  <title>LexManager Pro | O escritório vê tudo. O cliente, só o que é dele.</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/scrollcraft.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body class="lx" id="topo">
+<a class="lx-pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Chrome do próprio sistema: o menu lateral é a navegação da página. -->
+<aside class="lx-rail" aria-label="LexManager Pro">
+  <a class="lx-marca" href="index.html" aria-label="LexManager Pro, página inicial">
+    <img src="img/logo-temis.svg" alt="" width="34" height="34">
+    <span>LexManager <b>Pro</b></span>
+  </a>
+  <nav class="lx-menu" aria-label="Seções da página">
+    <a href="#processo" data-lx-nav="processo"><span class="lx-menu__i" aria-hidden="true">§</span>Processo</a>
+    <a href="#prazo" data-lx-nav="prazo"><span class="lx-menu__i" aria-hidden="true">◷</span>Prazos</a>
+    <a href="#honorarios" data-lx-nav="honorarios"><span class="lx-menu__i" aria-hidden="true">R$</span>Honorários</a>
+    <a href="#portal" data-lx-nav="portal"><span class="lx-menu__i" aria-hidden="true">◐</span>Portal do cliente</a>
+    <a href="#modulos" data-lx-nav="modulos"><span class="lx-menu__i" aria-hidden="true">≡</span>Módulos</a>
+    <a href="#comecar" data-lx-nav="comecar" class="lx-menu__novo"><span class="lx-menu__i" aria-hidden="true">+</span>Criar escritório</a>
+  </nav>
+  <div class="lx-rail__pe">
+    <a class="lx-entrar" href="login.html">Entrar</a>
+    <small>Demonstração · dados fictícios</small>
+  </div>
+</aside>
+
+<!-- Barra de estado: é nela que mora o seletor "Ver como". -->
+<header class="lx-barra">
+  <p class="lx-trilha" aria-label="Você está em"><span>Escritório Demonstração</span><span aria-hidden="true">/</span><span>Processos</span><span aria-hidden="true">/</span><b>1000123-45.2026.5.02.0033</b></p>
+  <div class="lx-vercomo" role="group" aria-labelledby="lx-vercomo-rotulo">
+    <span id="lx-vercomo-rotulo">Ver como</span>
+    <button type="button" class="lx-vercomo__op" data-lx-ver="escritorio" aria-pressed="true">Escritório</button>
+    <button type="button" class="lx-vercomo__op" data-lx-ver="cliente" aria-pressed="false">Cliente</button>
+  </div>
+  <a class="lx-barra__entrar" href="login.html">Entrar</a>
+</header>
+
+<main id="conteudo">
+
+  <!-- 1 · O processo já aberto, em camadas. -->
+  <section class="lx-ato lx-heroi" id="processo" data-sc-act="flow" aria-labelledby="lx-titulo">
+    <div class="lx-heroi__papel" data-sc-parallax="-0.06" aria-hidden="true"><span>§</span></div>
+    <div class="lx-heroi__cena">
+      <div class="lx-tela lx-tela--heroi" data-lx-lean="0.4">
+        <div class="lx-tela__cabeca">
+          <p class="lx-tela__etiqueta">Processo · Trabalhista · 2ª Região</p>
+          <h1 id="lx-titulo">O escritório vê tudo.<br><em>O cliente, só o que é dele.</em></h1>
+          <p class="lx-tela__sub">Processos, prazos em dias úteis, honorários e portal do cliente, num só sistema para escritórios de advocacia.</p>
+          <div class="lx-tela__acoes"><a class="lx-botao" href="#comecar">Criar escritório</a><a class="lx-botao lx-botao--linha" href="#portal">Ver como cliente</a></div>
+        </div>
+        <dl class="lx-ficha">
+          <div><dt>Cliente</dt><dd>Marina Duarte</dd></div>
+          <div><dt>Parte contrária</dt><dd>Transportes Andorinha Ltda.</dd></div>
+          <div><dt>Responsável</dt><dd>Dra. Helena Prado</dd></div>
+          <div><dt>Situação</dt><dd><span class="lx-selo-situacao">Ativo</span></dd></div>
+        </dl>
+      </div>
+      <figure class="lx-recorte" data-sc-parallax="0.16" data-lx-lean="1.1" aria-label="Recorte do Diário Eletrônico (fictício)">
+        <p class="lx-recorte__fonte">Diário Eletrônico da Justiça do Trabalho · 06/11/2026</p>
+        <p>Intimação. Fica a reclamante intimada para, querendo, manifestar-se sobre a contestação e documentos, no prazo de <mark>15 dias</mark>.</p>
+      </figure>
+      <div class="lx-lacre lx-lacre--heroi" data-sc-parallax="0.32" data-lx-lean="1.8" aria-hidden="true"><span>LM</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · A intimação vira prazo: dias úteis contados na frente do visitante. -->
+  <section class="lx-ato lx-prazo" id="prazo" data-sc-act="pin" data-sc-span="2.3" aria-labelledby="lx-prazo-titulo">
+    <div data-sc-stage class="lx-palco">
+      <div class="lx-tela lx-tela--prazo">
+        <div class="lx-tela__topo"><h2 id="lx-prazo-titulo">Novo prazo · Réplica à contestação</h2><span class="lx-estado" data-lx-prazo-estado>Contando…</span></div>
+        <div class="lx-prazo__grade">
+          <div class="lx-prazo__dados">
+            <p class="lx-rotulo lx-opc">Publicação</p><p class="lx-valor lx-opc">sexta, 06/11/2026</p>
+            <p class="lx-rotulo lx-opc">Prazo</p><p class="lx-valor lx-opc">15 dias úteis <small>(CLT, art. 775)</small></p>
+            <p class="lx-rotulo">Dia útil</p><p class="lx-valor lx-valor--grande"><span data-lx-conta>0</span> <small>de 15</small></p>
+            <p class="lx-rotulo">Vence em</p><p class="lx-valor lx-valor--fim" data-lx-fim>—</p>
+          </div>
+          <ol class="lx-cal" data-lx-cal aria-label="Calendário da contagem"></ol>
+        </div>
+        <p class="lx-ajuda">Estimativa do Calcular prazos. Fins de semana e o feriado de 20/11 ficam de fora. Confira sempre o calendário do tribunal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Honorários: o contrato vira parcelas no Financeiro. -->
+  <section class="lx-ato lx-honorarios" id="honorarios" data-sc-act="flow" aria-labelledby="lx-hon-titulo">
+    <div class="lx-tela lx-tela--livro">
+      <div class="lx-tela__topo"><h2 id="lx-hon-titulo">Contrato de honorários · Fixo, em 3 parcelas</h2><span class="lx-estado lx-estado--ok">Vigente</span></div>
+      <p class="lx-tela__nota">Ao gerar as parcelas, elas entram sozinhas no Financeiro, cada uma com o vencimento e a decisão de mostrar ou não no portal.</p>
+      <div class="lx-livro__moldura" data-sc-reveal="left" data-sc-reveal-at="0.18 0.5">
+      <table class="lx-livro">
+        <caption class="lx-visual-oculto">Lançamentos do processo no Financeiro</caption>
+        <thead><tr><th scope="col">Lançamento</th><th scope="col">Vencimento</th><th scope="col" class="num">Valor</th><th scope="col">Portal</th></tr></thead>
+        <tbody data-lx-livro></tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · O ápice: a mesma tela, do lado do cliente. O que não é dele é lacrado. -->
+  <section class="lx-ato lx-portal" id="portal" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="lx-portal-titulo">
+    <div data-sc-stage class="lx-palco lx-palco--portal">
+      <p class="lx-silencio" data-sc-cue="0 0.2 0 0.06">Mesmo processo. Agora, do lado do cliente.</p>
+      <div class="lx-portal__mesa">
+        <div class="lx-tela lx-tela--portal" data-lx-superficie>
+          <div class="lx-tela__topo">
+            <h2 id="lx-portal-titulo" data-lx-quem>Visão do escritório</h2>
+            <span class="lx-estado" data-lx-portal-estado>Tudo visível</span>
+          </div>
+          <ul class="lx-itens" data-lx-itens></ul>
+        </div>
+        <aside class="lx-margem" aria-labelledby="lx-margem-titulo">
+          <h3 id="lx-margem-titulo">Ficou com o escritório</h3>
+          <ol data-lx-margem></ol>
+          <p class="lx-margem__fim" data-lx-margem-fim hidden>Marina vê o andamento, os documentos liberados e as parcelas. O resto continua lacrado.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Módulos: o índice de ajuda do sistema, filtrável. -->
+  <section class="lx-ato lx-modulos" id="modulos" data-sc-act="flow" aria-labelledby="lx-mod-titulo">
+    <div class="lx-tela lx-tela--ajuda">
+      <div class="lx-tela__topo"><h2 id="lx-mod-titulo">Ajuda · O que há no LexManager</h2><label class="lx-busca"><span class="lx-visual-oculto">Filtrar módulos</span><input type="search" data-lx-filtro placeholder="Filtrar: prazo, portal, horas…" autocomplete="off"></label></div>
+      <ul class="lx-indice" data-sc-in data-sc-stagger="40" data-lx-indice>
+        <li><b>Processos</b><span>Número, partes, responsável, situação e sigilo. Processo sigiloso nunca aparece no portal.</span></li>
+        <li><b>Agenda e prazos</b><span>Compromissos, prazos e tarefas numa só tela, com abas. Aviso de vencimento para o responsável.</span></li>
+        <li><b>Calcular prazos</b><span>Contagem em dias úteis ou corridos, com feriados e dias sem expediente do escritório.</span></li>
+        <li><b>Consulta CNJ e legislação</b><span>Andamentos públicos pelo número do processo e normas vinculadas a cada caso.</span></li>
+        <li><b>Horas</b><span>Tempo de cada pessoa por cliente e processo, faturável ou interno.</span></li>
+        <li><b>Funil comercial</b><span>Da consulta à proposta. Oportunidade ganha vira contrato de honorários.</span></li>
+        <li><b>Contratos de honorários</b><span>Fixo, mensal, êxito ou misto. As parcelas vão direto para o Financeiro.</span></li>
+        <li><b>Financeiro e relatórios</b><span>Receitas, despesas, categorias, centro de custo, fluxo de caixa e horas por cliente.</span></li>
+        <li><b>Documentos</b><span>Arquivos por processo. Cada um com a escolha de liberar ou não ao cliente.</span></li>
+        <li><b>Pessoas</b><span>Clientes e equipe no mesmo lugar, com perfis: advogado, estagiário, secretaria, financeiro.</span></li>
+        <li><b>Portal do cliente</b><span>Convite por e-mail. O cliente vê processos, compromissos, documentos e cobranças liberados.</span></li>
+        <li><b>Segurança e auditoria</b><span>Verificação em duas etapas, código por e-mail e histórico de cada alteração.</span></li>
+      </ul>
+      <p class="lx-vazio" data-lx-vazio hidden>Nenhum módulo com esse nome. Tente “prazo” ou “cliente”.</p>
+      <div class="lx-duvidas">
+        <h3>Perguntas frequentes</h3>
+        <details><summary>O cliente tem acesso aos dados internos?</summary><p>Não. O portal é separado da gestão interna e mostra só o que o escritório liberou: processos não sigilosos, compromissos e documentos compartilhados e cobranças informadas.</p></details>
+        <details><summary>Quem pode usar?</summary><p>Advogados autônomos, escritórios pequenos e médios e equipes com várias funções. Cada pessoa entra com o próprio perfil de permissão.</p></details>
+        <details><summary>Posso usar qualquer e-mail?</summary><p>Sim, de qualquer provedor. A conta só é ativada depois da confirmação do endereço por código.</p></details>
+        <details><summary>Já está pronto para uso comercial?</summary><p>Ainda não. A plataforma está em desenvolvimento e homologação, e planos e preços estão em definição. Não há cobrança recorrente ativa.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · O fecho: um campo de verdade. -->
+  <section class="lx-ato lx-comecar" id="comecar" data-sc-act="pin" data-sc-span="1.3" aria-labelledby="lx-comecar-titulo">
+    <div data-sc-stage class="lx-palco lx-palco--fim">
+      <form class="lx-tela lx-tela--inicio" action="cadastro.html" method="get" data-lx-comecar>
+        <h2 id="lx-comecar-titulo">Primeiro acesso</h2>
+        <label for="lx-nome-escritorio">Nome do seu escritório</label>
+        <div class="lx-campo">
+          <input id="lx-nome-escritorio" type="text" maxlength="180" minlength="2" placeholder="Ex.: Prado Advocacia" autocomplete="organization">
+          <button class="lx-botao" type="submit">Criar escritório</button>
+        </div>
+        <p class="lx-ajuda">Depois, você informa seu nome, e-mail e senha, e confirma o e-mail com um código de 6 dígitos. <a href="login.html">Já tenho conta</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="lx-colofao">
+  <p>LexManager Pro · Gestão jurídica · Projeto em desenvolvimento · © 2026</p>
+  <p><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="login.html">Entrar</a></p>
+</footer>
+
+<script src="js/scrollcraft.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

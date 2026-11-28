@@ -1,0 +1,10 @@
+[Unit]
+Description=Disponibilidade LexManager a cada cinco minutos
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=lexmanager-health.service
+
+[Install]
+WantedBy=timers.target

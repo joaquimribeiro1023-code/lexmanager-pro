@@ -1,0 +1,12 @@
+[Unit]
+Description=Verifica disponibilidade HTTPS do LexManager
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/lexmanager
+# Substitua a origem com o dominio real do production.env.
+ExecStart=/usr/bin/bash /opt/lexmanager/deploy/check-health.sh https://DOMINIO_REAL
+# Um executavel proprio pode integrar seu canal de alertas; nunca recebe credenciais.
+# Environment=LEX_HEALTH_ALERT_HOOK=/opt/monitoramento/alertar-lexmanager
+UMask=0077

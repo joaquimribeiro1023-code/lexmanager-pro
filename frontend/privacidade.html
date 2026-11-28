@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2740">
+<meta name="description" content="Política de Privacidade do LexManager Pro: quais dados tratamos, por quê, por quanto tempo e como exercer seus direitos pela LGPD.">
+<title>Política de Privacidade — LexManager Pro</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><link rel="stylesheet" href="css/temis.css">
+</head>
+<body class="legal-page">
+<header class="legal-top">
+  <a class="legal-brand" href="index.html" aria-label="LexManager Pro, página inicial"><img src="img/logo-temis.svg" alt="" width="40" height="40"><span>LexManager <b>Pro</b></span></a>
+  <nav aria-label="Documentos legais"><a href="termos.html">Termos de Uso</a><a href="privacidade.html" aria-current="page">Privacidade</a><a href="login.html" class="legal-entrar">Entrar</a></nav>
+</header>
+
+<main class="legal-main">
+  <div class="eyebrow">DOCUMENTO LEGAL</div>
+  <h1>Política de Privacidade</h1>
+  <p class="legal-meta">Versão [VERSAO_TERMOS] · texto atualizado em 30 de outubro de 2026</p>
+  <p class="legal-lead">Esta política explica, em linguagem direta, como o LexManager Pro trata dados pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+  <nav class="legal-toc" aria-label="Sumário">
+    <strong>Neste documento</strong>
+    <ol>
+      <li><a href="#quem">Quem é responsável pelos dados</a></li>
+      <li><a href="#dados">Quais dados tratamos</a></li>
+      <li><a href="#finalidades">Para que usamos e em que base legal</a></li>
+      <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+      <li><a href="#cookies">Cookies e armazenamento no navegador</a></li>
+      <li><a href="#seguranca">Como protegemos os dados</a></li>
+      <li><a href="#retencao">Por quanto tempo guardamos</a></li>
+      <li><a href="#direitos">Seus direitos</a></li>
+      <li><a href="#email">Avisos por e-mail</a></li>
+      <li><a href="#incidentes">Incidentes de segurança</a></li>
+      <li><a href="#mudancas">Alterações desta política</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ol>
+  </nav>
+
+  <section id="quem">
+    <h2>1. Quem é responsável pelos dados</h2>
+    <p>O LexManager Pro é um sistema de gestão para escritórios de advocacia, operado por <mark class="preencher">[RAZÃO SOCIAL OU NOME DO OPERADOR]</mark>, inscrito sob o CPF/CNPJ <mark class="preencher">[CPF/CNPJ]</mark>, com sede em <mark class="preencher">[CIDADE/UF]</mark> (“LexManager”).</p>
+    <p>Existem dois papéis diferentes, e é importante entendê-los:</p>
+    <ul>
+      <li><strong>Dados da conta e do uso do sistema</strong> (quem você é, como acessa e usa a plataforma): o LexManager é o <strong>controlador</strong>.</li>
+      <li><strong>Dados de clientes, processos, prazos, documentos e finanças que o escritório cadastra</strong>: o <strong>escritório é o controlador</strong> e decide por que e como esses dados são usados. O LexManager atua como <strong>operador</strong>, tratando os dados somente conforme as instruções do escritório e para prestar o serviço.</li>
+    </ul>
+    <p>Se você é cliente de um escritório e quer exercer direitos sobre os dados do seu processo, comece falando com o próprio escritório (veja a seção 8).</p>
+  </section>
+
+  <section id="dados">
+    <h2>2. Quais dados tratamos</h2>
+    <h3>Dados da conta</h3>
+    <ul>
+      <li>Nome, e-mail, perfil de acesso (administrador, advogado, estagiário, financeiro, secretaria ou cliente) e nome do escritório.</li>
+      <li>Senha: guardada <strong>apenas na forma de hash</strong> (bcrypt), nunca em texto legível.</li>
+      <li>Se você ativar a verificação em duas etapas, o segredo do autenticador, guardado <strong>cifrado</strong> (AES-256-GCM).</li>
+      <li>Aceite dos Termos de Uso e desta política (data e versão), registrado no cadastro do escritório.</li>
+    </ul>
+    <h3>Dados inseridos pelo escritório</h3>
+    <ul>
+      <li>Clientes: nome ou razão social, CPF/CNPJ, e-mail, telefone e observações.</li>
+      <li>Processos: número, título, tribunal, área, situação, descrição, indicação de sigilo e responsável.</li>
+      <li>Prazos, tarefas, compromissos da agenda, lançamentos financeiros e documentos enviados (PDF, DOCX, PNG e JPG).</li>
+      <li>Podem existir dados pessoais de terceiros e, eventualmente, dados sensíveis (por exemplo, de saúde, em processos). <strong>É responsabilidade do escritório</strong> ter fundamento legal para cadastrá-los.</li>
+    </ul>
+    <h3>Dados de uso e segurança</h3>
+    <ul>
+      <li>Registro de auditoria: quem fez qual ação (criar, alterar, baixar, excluir, entrar etc.), em qual registro e quando. Esse registro é somente de inserção, ou seja, não pode ser alterado nem apagado pelo sistema.</li>
+      <li>Contador de tentativas de login malsucedidas e data de bloqueio temporário.</li>
+      <li>O sistema <strong>não grava o endereço IP no banco de dados</strong>. A infraestrutura de hospedagem pode manter registros técnicos de acesso, conforme a política do provedor.</li>
+    </ul>
+  </section>
+
+  <section id="finalidades">
+    <h2>3. Para que usamos e em que base legal</h2>
+    <table class="legal-table">
+      <thead><tr><th>Finalidade</th><th>Base legal (LGPD, art. 7º)</th></tr></thead>
+      <tbody>
+        <tr><td>Criar e manter sua conta, autenticar acessos e prestar o serviço contratado</td><td>Execução de contrato (V)</td></tr>
+        <tr><td>Segurança: prevenir fraude, bloquear acessos indevidos, manter trilha de auditoria</td><td>Legítimo interesse (IX) e prevenção à fraude (art. 11, II, g, quando aplicável)</td></tr>
+        <tr><td>Enviar e-mails de confirmação de conta, recuperação de senha, convites e avisos de prazo</td><td>Execução de contrato (V)</td></tr>
+        <tr><td>Cobrança e gestão da assinatura, quando ativada</td><td>Execução de contrato (V) e obrigações legais e fiscais (II)</td></tr>
+        <tr><td>Cumprir ordens de autoridades e obrigações legais</td><td>Cumprimento de obrigação legal (II) e exercício regular de direitos (VI)</td></tr>
+        <tr><td>Tratar dados de clientes e processos dentro do escritório</td><td>Definida pelo escritório, como controlador (por exemplo, execução de contrato de prestação de serviços advocatícios e exercício regular de direitos em processo)</td></tr>
+      </tbody>
+    </table>
+    <p>Não vendemos dados pessoais, não os usamos para publicidade e não tomamos decisões automatizadas que produzam efeitos jurídicos sobre você.</p>
+  </section>
+
+  <section id="compartilhamento">
+    <h2>4. Com quem compartilhamos</h2>
+    <ul>
+      <li><strong>Provedor de e-mail transacional</strong> (serviço SMTP ou Resend, conforme a configuração): recebe o endereço do destinatário e o texto da mensagem para enviá-la.</li>
+      <li><strong>Mercado Pago</strong>, quando a cobrança recorrente estiver ativa: recebe os dados necessários ao pagamento (como e-mail do pagador e valor). O LexManager não recebe nem guarda números de cartão.</li>
+      <li><strong>API Pública DataJud / CNJ</strong>, quando um advogado usa a “Consulta CNJ”: é enviado somente o número do processo. Processos marcados como sigilosos não podem ser consultados.</li>
+      <li><strong>Provedores de hospedagem e infraestrutura</strong>, que armazenam o banco de dados e os arquivos sob contrato e medidas de segurança.</li>
+      <li><strong>Autoridades públicas</strong>, quando houver obrigação legal ou ordem judicial.</li>
+    </ul>
+    <p>Dentro de cada escritório, os dados são visíveis apenas conforme o perfil de cada pessoa. Cada escritório é isolado dos demais. O cliente do escritório só vê, no portal, o que o escritório liberar expressamente.</p>
+  </section>
+
+  <section id="cookies">
+    <h2>5. Cookies e armazenamento no navegador</h2>
+    <p>Usamos apenas o que é necessário para o sistema funcionar. <strong>Não há cookies de publicidade, estatística ou rastreamento de terceiros</strong>, e as fontes e os scripts da interface são servidos pelo próprio sistema.</p>
+    <table class="legal-table">
+      <thead><tr><th>Nome</th><th>Para que serve</th><th>Duração</th></tr></thead>
+      <tbody>
+        <tr><td><code>lex_sessao</code> (cookie)</td><td>Mantém você autenticado. É <em>HttpOnly</em> (inacessível a scripts) e <em>SameSite=Strict</em>; em produção também é <em>Secure</em>.</td><td>até 4 horas ou até você sair</td></tr>
+        <tr><td><code>lex_usuario</code> (sessionStorage)</td><td>Guarda nome e perfil apenas para montar o menu da tela.</td><td>até fechar a aba</td></tr>
+        <tr><td><code>lex_visao_*</code> (localStorage)</td><td>Lembra se você prefere ver listas em cartões ou em tabela.</td><td>até você limpar os dados do navegador</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="seguranca">
+    <h2>6. Como protegemos os dados</h2>
+    <ul>
+      <li>Conexão criptografada (HTTPS) obrigatória em produção.</li>
+      <li>Senhas com hash bcrypt; verificação em duas etapas (TOTP) opcional; bloqueio temporário após tentativas repetidas de login; todas as sessões podem ser encerradas a qualquer momento em “Meu perfil”.</li>
+      <li>Separação rigorosa entre escritórios e controle de acesso por perfil, validado no servidor (e não apenas na tela).</li>
+      <li>Processos sigilosos visíveis apenas ao responsável e ao administrador.</li>
+      <li>Proteção contra falsificação de requisições (CSRF), política de segurança de conteúdo (CSP) e limitação de tentativas.</li>
+      <li>Documentos guardados em área privada, fora do alcance do navegador, com verificação do tipo real do arquivo e análise antivírus em produção; o download só ocorre com autorização e fica registrado.</li>
+      <li>Registro de auditoria imutável das principais operações.</li>
+    </ul>
+    <p>Nenhum sistema é totalmente imune a falhas. Por isso mantemos monitoramento, backups e um procedimento de resposta a incidentes (seção 10).</p>
+  </section>
+
+  <section id="retencao">
+    <h2>7. Por quanto tempo guardamos</h2>
+    <ul>
+      <li><strong>Enquanto a conta do escritório estiver ativa</strong>, mantemos os dados para que o serviço funcione.</li>
+      <li><strong>Após o encerramento</strong>, o cancelamento da assinatura não elimina automaticamente os registros. O escritório pode exportar os dados e solicitar ao canal de privacidade a análise de eliminação, observadas as finalidades do tratamento, as obrigações de conservação e o exercício regular de direitos. O atendimento deve confirmar a identidade e a autorização do solicitante.</li>
+      <li><strong>Cópias de segurança</strong> têm política de retenção configurada em <mark class="preencher">[RETENCAO_BACKUP_DIAS]</mark> dias, aplicada pelas rotinas operacionais de backup. Uma solicitação de eliminação deve ser considerada também na restauração de cópias anteriores, para evitar reintroduzir dados cuja exclusão já tenha sido atendida.</li>
+      <li><strong>Registros de auditoria</strong> são mantidos pelo tempo necessário à segurança e à prestação de contas.</li>
+      <li>O administrador do escritório pode excluir documentos definitivamente a qualquer momento (a exclusão fica registrada na auditoria).</li>
+    </ul>
+  </section>
+
+  <section id="direitos">
+    <h2>8. Seus direitos</h2>
+    <p>Nos termos do art. 18 da LGPD, você pode pedir, a qualquer momento: confirmação de que tratamos seus dados; acesso; correção de dados incompletos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade; portabilidade; informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e suas consequências; e revogação de consentimento, quando essa for a base legal.</p>
+    <ul>
+      <li><strong>Para dados da sua conta</strong>: use “Meu perfil” (alterar senha, encerrar sessões, ativar verificação em duas etapas) ou escreva para o contato da seção 12.</li>
+      <li><strong>Para dados de clientes e processos</strong>: o pedido deve ser feito ao <em>escritório</em>, que é o controlador. Se recebermos um pedido desse tipo, encaminharemos ao escritório responsável.</li>
+      <li><strong>Portabilidade</strong>: o administrador do escritório pode exportar os dados em formato estruturado (JSON) na área de Administração.</li>
+      <li>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD) em <a href="https://www.gov.br/anpd" rel="noopener noreferrer" target="_blank">gov.br/anpd</a>.</li>
+    </ul>
+    <p>Responderemos em prazo razoável, observando os prazos legais.</p>
+  </section>
+
+  <section id="email">
+    <h2>9. Avisos por e-mail</h2>
+    <p>Usuários da equipe jurídica recebem, por padrão, um <strong>resumo diário</strong> com prazos, compromissos e tarefas próximos do vencimento. O resumo traz o título do item, a data e o número do processo, <strong>sem nome de cliente nem descrição do caso</strong>, porque o e-mail não é um canal totalmente seguro. Cada pessoa pode desligar esse aviso em “Meu perfil”. E-mails de segurança (confirmação de conta e redefinição de senha) não podem ser desligados.</p>
+    <p class="legal-aviso">O resumo é um lembrete de apoio. Ele não substitui a conferência dos prazos nos autos e nos canais oficiais do tribunal.</p>
+  </section>
+
+  <section id="incidentes">
+    <h2>10. Incidentes de segurança</h2>
+    <p>Se ocorrer um incidente que possa acarretar risco ou dano relevante aos titulares, comunicaremos o escritório controlador, os titulares afetados e a ANPD, nos termos do art. 48 da LGPD, informando a natureza dos dados, as medidas adotadas e os riscos envolvidos.</p>
+  </section>
+
+  <section id="mudancas">
+    <h2>11. Alterações desta política</h2>
+    <p>Podemos atualizar esta política para refletir mudanças no sistema ou na lei. A versão vigente e sua data ficam sempre no topo desta página. Alterações relevantes serão avisadas por e-mail ou no próprio sistema.</p>
+  </section>
+
+  <section id="contato">
+    <h2>12. Contato</h2>
+    <p>Responsável pelo canal de privacidade: <mark class="preencher">[NOME DO ENCARREGADO]</mark> — <mark class="preencher">[E-MAIL DO ENCARREGADO]</mark>.</p>
+  </section>
+
+  <p class="legal-fim">Veja também os <a href="termos.html">Termos de Uso</a>.</p>
+</main>
+
+<footer class="legal-foot">© 2026 LexManager Pro · <a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html">Início</a></footer>
+</body>
+</html>

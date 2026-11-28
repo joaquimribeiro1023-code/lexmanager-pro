@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#102e4c"><title>Minhas cobranças — Portal LexManager</title>
+ <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/portal.css"><link rel="stylesheet" href="css/temis.css"><link rel="stylesheet" href="css/portal-cobrancas.css">
+ <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body>
+ <header class="client-top"><a href="portal.html" class="client-brand"><img src="img/logo-temis.svg" alt="" width="34" height="34"><span class="client-brand-name">LexManager <span>Portal</span></span></a><div class="client-user"><span id="portal-user"></span><button type="button" id="portal-sair">Sair</button></div></header>
+ <main class="client-main portal-simple">
+  <a class="portal-back" href="portal.html">← Voltar ao portal</a>
+  <div class="eyebrow">PORTAL DO CLIENTE / FINANCEIRO</div>
+  <h1>Minhas cobranças</h1>
+  <p class="client-note">Consulte os honorários e as cobranças que o escritório compartilhou com você.</p>
+  <nav class="portal-charge-nav" aria-label="Navegação do portal"><a href="portal.html">Meus processos</a><a href="portal.html#secao-compromissos">Compromissos</a><a href="portal.html#secao-documentos">Documentos</a><a href="portal-cobrancas.html" aria-current="page">Cobranças</a></nav>
+  <section class="portal-kpis portal-charge-summary" id="cobrancas-resumo" aria-label="Resumo dos registros carregados" aria-live="polite" hidden></section>
+  <section class="panel portal-panel">
+   <div class="panel-head"><div><h2>Histórico de cobranças</h2><p id="cobrancas-contagem" class="portal-filter-note" aria-live="polite">Carregando cobranças…</p></div><button class="btn btn-light btn-sm" id="cobrancas-atualizar" type="button">Atualizar</button></div>
+   <form class="portal-charge-filters" id="cobrancas-filtros"><label for="cobrancas-situacao">Situação<select id="cobrancas-situacao" name="situacao"><option value="">Todas</option><option value="PENDENTE">Pendentes</option><option value="VENCIDO">Vencidas</option><option value="PAGO">Pagas</option></select></label><button class="btn btn-primary btn-sm" type="submit">Filtrar cobranças</button></form>
+   <p id="cobrancas-erro" class="portal-charge-error" role="alert" hidden></p>
+   <ul class="portal-list" id="cobrancas-lista" aria-live="polite" aria-busy="true"><li class="portal-loading">Carregando cobranças…</li></ul>
+   <div class="portal-charge-footer"><button class="btn btn-light" id="cobrancas-mais" type="button" hidden>Carregar mais cobranças</button><button class="btn btn-light" id="cobrancas-tentar" type="button" hidden>Tentar novamente</button></div>
+  </section>
+  <p class="portal-filter-note" id="cobrancas-nota">Os valores do resumo correspondem apenas às cobranças carregadas e ao filtro selecionado.</p>
+  <aside class="notice portal-notice"><p>Para combinar a forma de pagamento, pedir um comprovante ou esclarecer um valor, entre em contato com o escritório. A baixa de pagamento é registrada pela equipe.</p></aside>
+ </main>
+ <div id="toast-root" class="toast-root"></div>
+ <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/portal-comum.js"></script><script src="js/portal-cobrancas.js"></script>
+</body>
+</html>

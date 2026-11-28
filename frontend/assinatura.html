@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f2e">
+  <title>Minha assinatura — LexManager</title>
+  <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/temis.css">
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body data-page="assinatura" data-title="Minha assinatura">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar-root"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar-root"></header>
+      <div class="content">
+        <section class="page-head"><div><div class="eyebrow">PLATAFORMA SAAS</div><h1>Plano e assinatura</h1><p>Consulte o plano, acompanhe as mensalidades e gerencie sua autorização de cobrança.</p></div></section>
+        <div id="plan-info" class="loading">Carregando...</div>
+        <section class="panel"><div class="panel-head"><h3>Planos cadastrados</h3><span>Planos cadastrados no LexManager</span></div><div class="panel-body"><div id="planos-list" class="stack"></div></div></section>
+        <section class="panel" id="billing-action" hidden>
+          <div class="panel-head"><h3>Cobrança recorrente</h3><span>Disponível apenas ao administrador</span></div>
+          <div class="panel-body">
+            <p id="billing-status" aria-live="polite"></p><p id="billing-warning" class="notice"></p>
+            <div class="page-head-actions">
+              <button type="button" class="btn btn-primary" id="btn-assinar">Iniciar assinatura no Mercado Pago</button>
+              <button type="button" class="btn btn-light" id="btn-sincronizar">Atualizar situação pelo provedor</button>
+              <button type="button" class="btn btn-danger" id="btn-cancelar">Cancelar recorrência</button>
+            </div>
+            <div id="billing-invoices"></div>
+            <p class="muted">A validade é atualizada após confirmação do pagamento pelo Mercado Pago. Retornar do checkout ou autorizar a recorrência, por si só, não confirma o pagamento.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast-root" class="toast-root"></div>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/assinatura.js"></script>
+</body>
+</html>

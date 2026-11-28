@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#0f2740"><title>Auditoria — LexManager Pro</title>
+ <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/lexflow.css"><link rel="stylesheet" href="css/auditoria.css"><link rel="stylesheet" href="css/temis.css">
+ <link rel="icon" href="favicon.ico?v=3" sizes="48x48"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+</head>
+<body data-page="auditoria" data-title="Auditoria">
+ <div class="app-shell"><aside class="sidebar" id="sidebar-root"></aside><main class="main"><header class="topbar" id="topbar-root"></header>
+  <div class="content audit-content">
+   <section class="page-head">
+    <div><div class="eyebrow">ADMINISTRAÇÃO / HISTÓRICO</div><h1>Auditoria do escritório</h1><p>Acompanhe as ações registradas e identifique quando e por quem foram realizadas.</p></div>
+    <div class="page-head-actions"><a class="btn btn-light" href="administracao.html">Voltar à Administração</a><button id="audit-refresh" class="btn btn-primary" type="button">Atualizar</button></div>
+   </section>
+   <section class="panel audit-filters-panel" aria-labelledby="audit-filter-title">
+    <div class="panel-head"><h3 id="audit-filter-title">Consultar histórico</h3><span>Somente registros deste escritório</span></div>
+    <form id="audit-filters" class="audit-filters">
+     <div class="field"><label for="audit-action">Ação</label><select id="audit-action" name="acao"><option value="">Todas as ações</option></select></div>
+     <div class="field"><label for="audit-entity">Área</label><select id="audit-entity" name="entidade"><option value="">Todas as áreas</option></select></div>
+     <div class="field"><label for="audit-start">Data inicial</label><input id="audit-start" name="dataInicio" type="date" min="1000-01-01" max="9999-12-31"></div>
+     <div class="field"><label for="audit-end">Data final</label><input id="audit-end" name="dataFim" type="date" min="1000-01-01" max="9999-12-31"></div>
+     <div class="audit-filter-actions"><button class="btn btn-primary" type="submit">Aplicar filtros</button><button id="audit-clear" class="btn btn-light" type="button">Limpar</button></div>
+    </form>
+   </section>
+   <div id="audit-error" class="notice audit-error" role="alert" hidden><span id="audit-error-message"></span><button id="audit-retry" class="btn btn-light btn-sm" type="button">Tentar novamente</button></div>
+   <section class="panel audit-history" aria-labelledby="audit-history-title">
+    <div class="panel-head"><div><h3 id="audit-history-title">Ações registradas</h3><p id="audit-count" role="status" aria-live="polite">Carregando histórico…</p></div><span>Mais recentes primeiro</span></div>
+    <div id="audit-list" aria-busy="true"><div class="loading">Carregando registros…</div></div>
+    <div class="audit-pagination" id="audit-pagination" hidden><button id="audit-more" class="btn btn-light" type="button">Carregar registros anteriores</button></div>
+   </section>
+   <p class="audit-footnote">Este histórico apresenta as ações registradas pelo sistema. A consulta é restrita aos administradores do escritório.</p>
+  </div>
+ </main></div>
+ <div id="toast-root" class="toast-root"></div>
+ <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/layout.js"></script><script src="js/auditoria.js"></script>
+</body>
+</html>

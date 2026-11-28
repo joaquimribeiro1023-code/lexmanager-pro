@@ -1,0 +1,19 @@
+[Unit]
+Description=Backup consistente do LexManager (breve parada do app)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+# Ajuste caminhos absolutos. Use conta com acesso Docker; esse acesso equivale a root.
+WorkingDirectory=/opt/lexmanager
+ExecStart=/usr/bin/bash /opt/lexmanager/deploy/backup.sh /var/backups/lexmanager
+Environment=LEX_BACKUP_KEEP=30
+# Chave separada, legível somente pelo operador e fora de deploy/secrets/backups.
+Environment=BACKUP_ENCRYPTION_KEY_FILE=/etc/lexmanager/backup.key
+# Opcional: volume externo já montado e criptografado; não criar pasta em disco ausente.
+# Environment=LEX_BACKUP_OFFSITE_DIR=/mnt/backup-externo/lexmanager
+# Environment=LEX_BACKUP_OFFSITE_MOUNT=/mnt/backup-externo
+UMask=0077
+TimeoutStartSec=2h
+

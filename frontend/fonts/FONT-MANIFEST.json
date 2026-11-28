@@ -1,0 +1,150 @@
+{
+  "verified_on": "2026-11-02",
+  "method": "WOFF2 Brotli: read-only extraction of OpenType name and fvar tables; SHA-256 of original bytes",
+  "fonts": [
+    {
+      "file": "cormorantgaramond-latin-600.woff2",
+      "family": "Cormorant Garamond",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "license_file": "licenses/Cormorant-Garamond-OFL.txt",
+      "embedded_family_names": [
+        "Cormorant Garamond Light"
+      ],
+      "embedded_copyright": [
+        "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)"
+      ],
+      "embedded_license_urls": [
+        "https://openfontlicense.org"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 300,
+          "default": 300,
+          "maximum": 700
+        }
+      ]
+    },
+    {
+      "file": "cormorantgaramond-latin-ext-600.woff2",
+      "family": "Cormorant Garamond",
+      "bytes": 33736,
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d",
+      "license_file": "licenses/Cormorant-Garamond-OFL.txt",
+      "embedded_family_names": [
+        "Cormorant Garamond Light"
+      ],
+      "embedded_copyright": [
+        "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)"
+      ],
+      "embedded_license_urls": [
+        "https://openfontlicense.org"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 300,
+          "default": 300,
+          "maximum": 700
+        }
+      ]
+    },
+    {
+      "file": "dmsans-latin-400.woff2",
+      "family": "DM Sans",
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "license_file": "licenses/DM-Sans-OFL.txt",
+      "embedded_family_names": [
+        "DM Sans 9pt"
+      ],
+      "embedded_copyright": [
+        "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)"
+      ],
+      "embedded_license_urls": [
+        "https://scripts.sil.org/OFL"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 100,
+          "default": 400,
+          "maximum": 1000
+        }
+      ]
+    },
+    {
+      "file": "dmsans-latin-ext-400.woff2",
+      "family": "DM Sans",
+      "bytes": 18228,
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49",
+      "license_file": "licenses/DM-Sans-OFL.txt",
+      "embedded_family_names": [
+        "DM Sans 9pt"
+      ],
+      "embedded_copyright": [
+        "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)"
+      ],
+      "embedded_license_urls": [
+        "https://scripts.sil.org/OFL"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 100,
+          "default": 400,
+          "maximum": 1000
+        }
+      ]
+    },
+    {
+      "file": "manrope-latin-400.woff2",
+      "family": "Manrope",
+      "bytes": 24532,
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+      "license_file": "licenses/Manrope-OFL.txt",
+      "embedded_family_names": [
+        "Manrope ExtraLight"
+      ],
+      "embedded_copyright": [
+        "Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)"
+      ],
+      "embedded_license_urls": [
+        "https://openfontlicense.org"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 200,
+          "default": 200,
+          "maximum": 800
+        }
+      ]
+    },
+    {
+      "file": "manrope-latin-ext-400.woff2",
+      "family": "Manrope",
+      "bytes": 15160,
+      "sha256": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b",
+      "license_file": "licenses/Manrope-OFL.txt",
+      "embedded_family_names": [
+        "Manrope ExtraLight"
+      ],
+      "embedded_copyright": [
+        "Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)"
+      ],
+      "embedded_license_urls": [
+        "https://openfontlicense.org"
+      ],
+      "variable_axes": [
+        {
+          "tag": "wght",
+          "minimum": 200,
+          "default": 200,
+          "maximum": 800
+        }
+      ]
+    }
+  ]
+}

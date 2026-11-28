@@ -1,0 +1,34 @@
+LEXMANAGER — TESTAR CADASTRO LOCAL (01/11/2026)
+
+1. Leia README.md. Faça backup do banco, documentos privados e configurações
+   antes de atualizar uma instalação existente.
+2. Preserve backend/.env e suas chaves. Somente quando .env NÃO existir, crie-o
+   a partir de backend/.env.example e configure o ambiente. Nunca copie o
+   modelo sobre um arquivo existente nem troque a chave MFA de banco em uso
+   sem um procedimento de rotação.
+3. Para desenvolvimento, mantenha NODE_ENV=development e
+   DEV_AUTO_VERIFY_EMAIL=false. Não compartilhe .env, links de confirmação,
+   tokens ou backups. .env2 não é carregado automaticamente.
+4. No terminal, na pasta backend, execute:
+       npm ci
+       npm run build
+       npm run diagnosticar
+5. Se faltarem tabelas/colunas, faça backup e siga a seção de migrações do
+   README. Use o runner atual; não rode SQL legado diretamente no Workbench.
+   Em banco NOVO E VAZIO, use npm run migrar -- --instalar com conta adequada.
+6. Execute npm run dev. Em outro terminal na pasta backend, rode
+   npm run diagnosticar-api para verificar a instância local.
+7. Abra http://localhost:3001/cadastro.html pelo próprio servidor Express,
+   usando e-mail de teste. Ajuste a porta se PORT estiver configurada.
+8. Confirme o e-mail antes de fazer login. Em desenvolvimento local sem envio
+   real, um link aparece somente se o ambiente autorizar. Com provedor
+   configurado, confira a caixa de entrada. A resposta pública de cadastro é
+   genérica, inclusive para e-mail já usado; ela não confirma que uma conta
+   nova foi criada. Não espere erro 409 para descobrir se alguém tem conta.
+
+Se houver falha, consulte o código de erro no terminal e os diagnósticos.
+Compartilhe apenas o código e contexto sem dados pessoais, credenciais,
+hashes, tokens ou SQL completo.
+
+Os E2E usam bancos de teste separados e provedor simulado; não comprovam
+entrega externa de e-mail. Veja COMO_CORRIGIR_CADASTRO.md e README.md.

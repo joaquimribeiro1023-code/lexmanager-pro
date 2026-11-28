@@ -1,0 +1,11 @@
+[Unit]
+Description=Backup diário do LexManager
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=lexmanager-backup.service
+
+[Install]
+WantedBy=timers.target
