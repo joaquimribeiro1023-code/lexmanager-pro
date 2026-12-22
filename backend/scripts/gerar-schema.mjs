@@ -4,7 +4,7 @@ import {join} from 'node:path';
 const backendDir=fileURLToPath(new URL('../',import.meta.url));
 export function esquemaDosArquivos(){
   const resultado={};
-  for(const nome of ['lexmanager_completo_revisado_2026_11_07.sql','migracao_mfa_email_2026_11_17.sql','migracao_honorarios_horas_crm_2026_11_23.sql','migracao_favoritos_menu_2026_11_26.sql']){
+  for(const nome of ['lexmanager_completo_revisado_2026_11_07.sql','migracao_mfa_email_2026_11_17.sql','migracao_honorarios_horas_crm_2026_11_23.sql','migracao_favoritos_menu_2026_11_26.sql','migracao_publicacoes_djen_2026_12_02.sql','migracao_djen_cursor_2026_12_03.sql', 'migracao_automacoes_2026_12_21.sql', 'migracao_avisos_2026_12_21.sql']){
     const sql=readFileSync(join(backendDir,'../database',nome),'utf8');
     for(const match of sql.matchAll(/CREATE TABLE IF NOT EXISTS\s+([a-z_]+)\s*\(([\s\S]*?)\)\s*ENGINE/gi)){
       const tabela=match[1];resultado[tabela]??=[];

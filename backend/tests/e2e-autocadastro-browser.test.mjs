@@ -168,6 +168,6 @@ test('navegador real: autocadastro, confirmação, aprovação e portal em deskt
    await db.end();
   }
   const relativo=path.relative(backendDir,privado);
-  if(!relativo.startsWith('..')&&!path.isAbsolute(relativo)&&path.basename(privado).startsWith('.integracao-browser-'))fs.rmSync(privado,{recursive:true,force:true,maxRetries:40,retryDelay:250});
+  if(!relativo.startsWith('..')&&!path.isAbsolute(relativo)&&path.basename(privado).startsWith('.integracao-browser-')){try{fs.rmSync(privado,{recursive:true,force:true,maxRetries:40,retryDelay:250});}catch(err){/* Windows às vezes segura o perfil do Edge; a pasta é ignorada pelo git e sai na próxima limpeza. */console.warn('Perfil temporário não removido:',err.code);}}
  }
 });

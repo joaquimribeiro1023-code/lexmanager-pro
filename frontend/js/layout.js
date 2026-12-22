@@ -8,6 +8,9 @@ const ICONS={
  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
  wallet:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M16 15h2"/>',
  chart:'<path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ news:'<path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>',
  settings:'<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 2h4l.7 2.5 2.3 1 2.3-1.2 2.8 2.8-1.2 2.3 1 2.3 2.1.6v4l-2.5.7-1 2.3 1.2 2.3-2.8 2.8-2.3-1.2-2.3 1L14 22h-4l-.7-2.5-2.3-1-2.3 1.2-2.8-2.8 1.2-2.3-1-2.3L0 12v-2l2.5-.7 1-2.3-1.2-2.3 2.8-2.8 2.3 1.2 2.3-1z" transform="translate(1 1) scale(.9)"/>',
  check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',
@@ -39,9 +42,9 @@ function abasDoGrupo(nome){return GRUPOS_TELAS[nome].abas.filter(a=>telaLiberada
 // Itens "@nome" são grupos de GRUPOS_TELAS.
 const NAV=[
  ['PRINCIPAL',[['dashboard','dashboard.html','Dashboard','home'],['processos','processos.html','Processos','folder'],['@pessoas']]],
- ['GESTÃO JURÍDICA',[['@agenda'],['@juridico'],['horas','horas.html','Horas','timer'],['documentos','documentos.html','Documentos','file']]],
+ ['GESTÃO JURÍDICA',[['publicacoes','publicacoes.html','Publicações','news'],['@agenda'],['@juridico'],['horas','horas.html','Horas','timer'],['documentos','documentos.html','Documentos','file']]],
  ['COMERCIAL E FINANCEIRO',[['oportunidades','oportunidades.html','Funil comercial','funnel'],['contratos','contratos.html','Contratos de honorários','pen'],['financeiro','financeiro.html','Financeiro','wallet'],['relatorios','relatorios.html','Relatórios','chart']]],
- ['ADMINISTRAÇÃO',[['administracao','administracao.html','Administração','settings'],['auditoria','auditoria.html','Auditoria','file'],['assinatura','assinatura.html','Assinatura','layers'],['perfil','perfil.html','Meu perfil','settings']]]
+ ['ADMINISTRAÇÃO',[['administracao','administracao.html','Administração','settings'],['automacoes','automacoes.html','Automações','bolt'],['auditoria','auditoria.html','Auditoria','file'],['assinatura','assinatura.html','Assinatura','layers'],['perfil','perfil.html','Meu perfil','settings']]]
 ];
 // Favoritos do menu: cada pessoa escolhe telas que sobem para PRINCIPAL. Ficam salvos na conta
 // (GET/PUT /preferencias/favoritos) e copiados no navegador (lex_favoritos_<id>) para o menu abrir
@@ -54,6 +57,50 @@ function lerFavoritos(u){
 }
 function gravarFavoritos(u,lista){try{localStorage.setItem(chaveFavoritos(u),JSON.stringify(lista.slice(0,MAX_FAVORITOS)));}catch{}}
 // "Administrador · Escritório Exemplo": deixa claro em qual conta e escritório a pessoa está.
+// Avisos das automações (botão ao lado do sino): contador a cada 2 minutos e lista ao abrir.
+// Só links internos simples são aceitos; o texto é sempre escapado.
+const LINK_AVISO=/^[a-z0-9-]+\.html(\?[A-Za-z0-9=&_.%-]*)?$/;
+function iniciarAvisos(){
+ const btn=document.getElementById('avisos-btn'),painel=document.getElementById('avisos-painel'),alvo=document.getElementById('avisos-alert');
+ if(!btn||!painel||!alvo)return;
+ let indisponivel=false;
+ const mostrar=n=>{alvo.hidden=!n;alvo.textContent=n>99?'99+':String(n);btn.title=n?n+' aviso(s) não lido(s)':'Avisos';};
+ const contar=async()=>{if(indisponivel)return;try{const r=await api('/avisos/contador');mostrar(Number(r?.naoLidos)||0);}catch(err){if(err?.status===503||err?.status===404)indisponivel=true;}};
+ const fechar=()=>{painel.hidden=true;btn.setAttribute('aria-expanded','false');};
+ const abrir=async()=>{
+  painel.hidden=false;btn.setAttribute('aria-expanded','true');painel.innerHTML='<div class="loading">Carregando...</div>';
+  try{
+   const r=await api('/avisos');
+   painel.innerHTML='<div class="avisos-topo"><strong>Avisos</strong>'+(r.naoLidos?'<button type="button" class="btn-link" data-ler-avisos>Marcar todos como lidos</button>':'')+'</div>'+
+    (r.itens.length?'<ul class="avisos-lista">'+r.itens.map(a=>{const link=LINK_AVISO.test(a.link||'')?a.link:null,corpo='<strong>'+esc(a.titulo)+'</strong><span>'+esc(a.texto||'')+'</span><time>'+esc(dataBR(a.criado_em))+'</time>';
+     return '<li class="'+(a.lido_em?'':'avisos-novo')+'">'+(link?'<a href="'+esc(link)+'" data-aviso-id="'+Number(a.id)+'">'+corpo+'</a>':'<div>'+corpo+'</div>')+'</li>';}).join('')+'</ul>'
+     :'<p class="muted avisos-vazio">Nenhum aviso por enquanto. As automações ligadas pelo administrador mandam avisos para cá.</p>');
+   mostrar(Number(r.naoLidos)||0);
+  }catch(err){painel.innerHTML='<p class="pub-erro avisos-vazio">'+esc(err?.status===503?'Avisos indisponíveis: o banco precisa da migração dos avisos.':(err?.message||'Erro ao carregar'))+'</p>';}
+ };
+ btn.addEventListener('click',e=>{e.stopPropagation();if(painel.hidden)abrir();else fechar();});
+ painel.addEventListener('click',async e=>{
+  e.stopPropagation();
+  const item=e.target.closest('[data-aviso-id]');
+  if(item)api('/avisos/lidos',{method:'POST',body:{ids:[Number(item.dataset.avisoId)]}}).catch(()=>{});
+  if(e.target.closest('[data-ler-avisos]')){try{await api('/avisos/lidos',{method:'POST',body:{}});await abrir();}catch(err){toast(err.message,'error');}}
+ });
+ document.addEventListener('click',()=>{if(painel.hidden===false)fechar();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&painel.hidden===false){fechar();btn.focus();}});
+ contar();if(typeof setInterval==='function')setInterval(contar,2*60_000);
+}
+// Publicações do DJEN não lidas: número no item do menu, atualizado a cada 5 minutos.
+var totalPublicacoesNaoLidas=0;
+function mostrarContadorPublicacoes(){
+ const el=document.getElementById('nav-publicacoes');if(!el)return;
+ el.hidden=!totalPublicacoesNaoLidas;el.textContent=totalPublicacoesNaoLidas>99?'99+':String(totalPublicacoesNaoLidas);
+ el.title=totalPublicacoesNaoLidas?totalPublicacoesNaoLidas+' publicação(ões) não lida(s)':'';
+}
+async function atualizarContadorPublicacoes(){
+ if(!telaLiberada('publicacoes.html'))return;
+ try{const r=await api('/publicacoes/contador');totalPublicacoesNaoLidas=Number(r?.naoLidas)||0;mostrarContadorPublicacoes();}
+ catch{/* Sem a migração (503) ou sem rede: o menu segue sem o número. */}
+}
 function descricaoConta(u){return [typeof rotulo==='function'?rotulo(u.papel):u.papel,u.escritorioNome].filter(Boolean).join(' · ');}
 function montarSidebar(ativo){
  const u=usuarioAtual();if(!u)return;
@@ -83,7 +130,7 @@ function montarSidebar(ativo){
    const on=favs.has(i[0]),acao=on?'Tirar dos favoritos':'Favoritar';
    return `<button type="button" class="nav-fav" data-fav="${esc(i[0])}" aria-pressed="${on}" aria-label="${acao}: ${esc(i[2])}" title="${acao}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>`;
   };
-  return grupos.map(g=>`<div class="nav-group">${g[0]}</div>${g[1].map(i=>{const pend=i[0]==='aprovacoes'||i[4];return `<div class="nav-linha${favs.has(i[0])?' nav-linha--fav':''}"><a class="nav-item ${ehAtivo(i)?'active':''}" ${ehAtivo(i)?'aria-current="page"':''} href="${i[1]}"${pend?' data-pendentes':''}><span class="nav-icon">${ico(i[3],19)}</span>${esc(i[2])}${pend?'<span id="nav-pendentes" class="pending-count-inline" hidden></span>':''}${ehAtivo(i)?'<span class="nav-active-dot"></span>':''}</a>${estrela(i)}</div>`;}).join('')}`).join('');
+  return grupos.map(g=>`<div class="nav-group">${g[0]}</div>${g[1].map(i=>{const pend=i[0]==='aprovacoes'||i[4];return `<div class="nav-linha${favs.has(i[0])?' nav-linha--fav':''}"><a class="nav-item ${ehAtivo(i)?'active':''}" ${ehAtivo(i)?'aria-current="page"':''} href="${i[1]}"${pend?' data-pendentes':''}><span class="nav-icon">${ico(i[3],19)}</span>${esc(i[2])}${pend?'<span id="nav-pendentes" class="pending-count-inline" hidden></span>':''}${i[0]==='publicacoes'?'<span id="nav-publicacoes" class="pending-count-inline" hidden></span>':''}${ehAtivo(i)?'<span class="nav-active-dot"></span>':''}</a>${estrela(i)}</div>`;}).join('')}`).join('');
  };
  s.innerHTML=`<a class="sidebar-brand" href="${paginaInicialPorPapel(u.papel)}"><span class="mark"><img src="img/logo-temis.svg" alt="" width="42" height="42"></span><span class="brand-name">LexManager <b>Pro</b><small class="brand-sub">Gestão jurídica inteligente</small></span></a><nav class="nav-scroll" aria-label="Menu principal">${htmlMenu()}</nav><div class="sidebar-promo"><span class="promo-icon">✦</span><strong>Organização para cada etapa do seu escritório.</strong><span class="promo-rule"></span></div><div class="sidebar-bottom"><a href="perfil.html" class="profile-mini"><span class="avatar">${esc((u.nome||'U').charAt(0).toUpperCase())}</span><div style="min-width:0;flex:1"><strong>${esc(u.nome)}</strong><small>${esc(descricaoConta(u))}</small></div></a><button id="logout-btn" class="mini-logout" title="Sair de todos os dispositivos" aria-label="Sair de todos os dispositivos">${ico('logout',18)}</button></div>`;
  document.getElementById('logout-btn').onclick=sair;
@@ -92,7 +139,9 @@ function montarSidebar(ativo){
  const financeiro=u.papel==='FINANCEIRO';
  const busca=financeiro?{destino:'financeiro.html',rotulo:'Buscar lançamentos',dica:'Buscar lançamentos pela descrição...'}:{destino:'processos.html',rotulo:'Buscar processos',dica:'Buscar processos pelo número ou título...'};
  const sino=u.papel==='ADMIN'?['aprovacoes.html','Solicitações pendentes']:financeiro?['financeiro.html?situacao=VENCIDO','Lançamentos vencidos']:['prazos.html','Consultar prazos'];
- header.innerHTML=`<button class="mobile-btn" id="menu-btn" type="button" aria-label="Abrir menu">${ico('menu',23)}</button><form class="global-search" id="global-search" role="search"><span>${ico('search',18)}</span><input aria-label="${busca.rotulo}" name="q" placeholder="${busca.dica}" autocomplete="off"/><kbd>/</kbd></form><div class="topbar-right"><a class="top-icon-btn" href="${sino[0]}" aria-label="${sino[1]}" title="${sino[1]}">${ico('bell',19)}<span id="pending-alert" class="pending-count" hidden></span></a><span class="topbar-divider"></span><a href="perfil.html" class="top-user"><span class="top-avatar">${esc(u.nome.charAt(0).toUpperCase())}</span><span class="top-user-meta"><strong>${esc(u.nome)}</strong><small>${esc(descricaoConta(u))}</small></span><span class="top-chevron">⌄</span></a></div>`;
+ header.innerHTML=`<button class="mobile-btn" id="menu-btn" type="button" aria-label="Abrir menu">${ico('menu',23)}</button><form class="global-search" id="global-search" role="search"><span>${ico('search',18)}</span><input aria-label="${busca.rotulo}" name="q" placeholder="${busca.dica}" autocomplete="off"/><kbd>/</kbd></form><div class="topbar-right">${u.papel!=='CLIENTE'?`<div class="avisos-wrap"><button type="button" class="top-icon-btn" id="avisos-btn" aria-label="Avisos" aria-expanded="false" aria-controls="avisos-painel" title="Avisos">${ico('inbox',19)}<span id="avisos-alert" class="pending-count" hidden></span></button><div id="avisos-painel" class="avisos-painel" role="region" aria-label="Avisos" hidden></div></div>`:''}<a class="top-icon-btn" href="${sino[0]}" aria-label="${sino[1]}" title="${sino[1]}">${ico('bell',19)}<span id="pending-alert" class="pending-count" hidden></span></a><span class="topbar-divider"></span><a href="perfil.html" class="top-user"><span class="top-avatar">${esc(u.nome.charAt(0).toUpperCase())}</span><span class="top-user-meta"><strong>${esc(u.nome)}</strong><small>${esc(descricaoConta(u))}</small></span><span class="top-chevron">⌄</span></a></div>`;
+ if(telaLiberada('publicacoes.html')){atualizarContadorPublicacoes();setInterval(atualizarContadorPublicacoes,5*60_000);}
+ iniciarAvisos();
  if(u.papel==='ADMIN'){
   const atualizarNotificacoes=async()=>{
    try{
@@ -129,6 +178,7 @@ function montarSidebar(ativo){
   const pend=document.getElementById('nav-pendentes'),estado=pend?{hidden:pend.hidden,texto:pend.textContent}:null;
   lista.innerHTML=htmlMenu();
   const novo=document.getElementById('nav-pendentes');if(novo&&estado){novo.hidden=estado.hidden;novo.textContent=estado.texto;}
+  mostrarContadorPublicacoes();
   if(focoId)s.querySelector(`[data-fav="${CSS.escape(focoId)}"]`)?.focus();
  };
  // Grava na conta. Sem a migração (503) ou sem rede, os favoritos continuam neste navegador.

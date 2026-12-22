@@ -68,6 +68,8 @@ const PERMISSOES_PAGINAS = {
   'contratos.html': ['ADMIN', 'ADVOGADO', 'FINANCEIRO'],
   'oportunidades.html': ['ADMIN', 'ADVOGADO', 'SECRETARIA'],
   'relatorios.html': ['ADMIN', 'ADVOGADO', 'FINANCEIRO'],
+  'publicacoes.html': ['ADMIN', 'ADVOGADO', 'ESTAGIARIO', 'SECRETARIA'],
+  'automacoes.html': ['ADMIN'],
   'usuarios.html': ['ADMIN'],
   'aprovacoes.html': ['ADMIN'],
   'administracao.html': ['ADMIN'],

@@ -244,6 +244,8 @@ async function formulario(item=null){const m=modulos[atual],campos=[];const u=us
  const fields=atual==='prazos'&&item?[...m.fields,['justificativa','Justificativa da alteração de data','textarea']]:atual==='financeiro'&&item?m.fields.filter(f=>f[0]!=='repetir_meses'):m.fields;
  const hoje=new Date().toLocaleDateString('sv-SE');
  for(const [chave,rotulo,tipo,opcoes] of fields){let control='',v=item?.[chave]??'';
+  // Prazo criado a partir de uma publicação do DJEN chega com título e origem preenchidos.
+  if(!item&&atual==='prazos'&&(chave==='titulo'||chave==='origem')){const pre=new URLSearchParams(location.search).get(chave);if(pre)v=pre.slice(0,chave==='origem'?255:180);}
   if(tipo?.startsWith('lookup:')){
    // Lista opcional sem permissão para o perfil (ex.: Financeiro não lê processos) fica vazia em vez de travar o formulário.
    const [,source,optional]=tipo.split(':');let lista=[];try{lista=await obterLookup(source);}catch(err){if(!optional)throw err;}

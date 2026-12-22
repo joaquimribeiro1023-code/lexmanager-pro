@@ -30,6 +30,8 @@ test('quatro telas novas: navegação, filtros e layout desktop/celular com API 
   if(req.path==='/auth/mfa/status')return res.json({ativo:true});
   if(req.path==='/aprovacoes/contador')return res.json({pendentes:0});
   if(req.path==='/preferencias/favoritos')return res.json({favoritos:[],salvos:true});
+  if(req.path==='/publicacoes/contador')return res.json({naoLidas:0});
+  if(req.path==='/avisos/contador')return res.json({naoLidos:0});
   if(req.path==='/processos/3')return res.json(processo);
   if(req.path==='/clientes/7')return res.json(cliente);
   if(req.path==='/processos')return res.json([processoForaDaPrimeiraPagina?{...processo,id:4,titulo:'Outro processo de demonstração'}:processo]);

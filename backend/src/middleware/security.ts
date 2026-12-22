@@ -46,6 +46,10 @@ export const autenticar:RequestHandler = async (req:AuthedRequest,res:Response,n
        !req.originalUrl.startsWith('/api/v1/auth/') &&
        // Favoritos do menu são preferência pessoal, não dado do escritório: não dependem da assinatura.
        !(req.method==='PUT' && req.originalUrl.split('?')[0]==='/api/v1/preferencias/favoritos') &&
+       // Marcar avisos como lidos também é pessoal (e as automações já param sem assinatura).
+       !(req.method==='POST' && req.originalUrl.split('?')[0]==='/api/v1/avisos/lidos') &&
+       // Temporário, para testes: AUTOMACOES_IGNORAR_ASSINATURA=true libera a tela de automações sem assinatura em dia.
+       !(process.env.AUTOMACOES_IGNORAR_ASSINATURA==='true' && req.originalUrl.startsWith('/api/v1/automacoes')) &&
        !(req.sessao.papel==='ADMIN' && ['/api/v1/cobranca/assinar','/api/v1/cobranca/sincronizar','/api/v1/cobranca/cancelar'].includes(req.originalUrl.split('?')[0]))){
       const a=await rows('SELECT status,data_fim FROM assinaturas WHERE escritorio_id=? ORDER BY id DESC LIMIT 1',[u[0].escritorio_id]);
       if(!a.length||['SUSPENSA','CANCELADA','ATRASADA'].includes(a[0].status)||a[0].data_fim&&new Date(a[0].data_fim)<new Date())

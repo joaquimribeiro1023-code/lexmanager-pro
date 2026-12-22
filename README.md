@@ -20,6 +20,64 @@ A disponibilização do repositório e a execução de CI são distintas da homo
 
 Preparação de **02/11/2026**: modelos de ambiente higienizados, verificador `npm run repo:verificar`, CI em Windows/Ubuntu com Node 24 e MySQL de teste, documentação de segurança/contribuição e avisos de terceiros. A captura acima usa a demo isolada. Configurações privadas continuam fora do versionamento.
 
+## Novidades de 21/12/2026 — automações e conta limitada do MySQL
+
+**Automações** (menu *Administração*, só administrador): 18 regras prontas no formato "quando acontecer X, faça Y", agrupadas por assunto. Cada uma é ligada, ajustada e **simulada** (botão *Simular agora*: mostra o que faria, sem gravar nem enviar nada) na própria tela.
+
+| Grupo | Regra | Quando | Então |
+|---|---|---|---|
+| Prazos e processos | Avisar prazo vencido | Prazo passa da data e continua em aberto (últimos 7 dias) | Avisa o responsável (e, por padrão, os administradores); avisa de novo se a data mudar e vencer outra vez |
+| | Prazo com responsável desativado | Prazo em aberto com alguém cuja conta foi desativada | Avisa os administradores |
+| | Lembrete de audiência | Audiência no próximo dia útil (na sexta, inclui fim de semana e segunda) | Avisa o responsável; opcional: e-mail ao cliente (só se o compromisso aparecer no portal; sem título nem observações internas); opcional: incluir reuniões |
+| | Revisar processo parado | Processo ativo sem movimentação há N dias (padrão 60) | Tarefa de revisão; repete a cada N dias parado |
+| | Tarefas de encerramento | Processo encerrado | Lista de tarefas editável (prestar contas, devolver documentos, arquivar) |
+| Publicações do DJEN | Avisar sobre publicação nova | Publicação ligada a processo | Avisa o responsável (opcional: administradores, se não houver), sem texto nem nome do cliente |
+| | Tarefa para analisar publicação | Publicação nova | Tarefa "Analisar publicação" para o responsável |
+| | Publicações esquecidas | Publicações sem leitura há N dias (padrão 2) | Um aviso por dia aos administradores, com a quantidade |
+| Financeiro | Lembrar antes do vencimento | Receita **compartilhada com o cliente** vence em até N dias (padrão 3) | Um lembrete por e-mail ao cliente |
+| | Lembrar parcela atrasada | Receita compartilhada vencida há N dias (padrão 3) | Um lembrete por e-mail ao cliente |
+| | Renovar contrato de honorários | Contrato vigente termina em até N dias (padrão 30) | Tarefa de renovação |
+| | Cobrar honorários de êxito | Processo com contrato de êxito/misto (ou % de êxito) é encerrado | Tarefa de cobrança |
+| | Resumo mensal de horas | Começa um mês | Horas faturáveis e valor do mês anterior, por cliente, aos administradores (e ao Financeiro) |
+| Clientes, comercial e portal | Tarefas para cliente novo | Cliente cadastrado | Lista padrão de tarefas (até 10, editável) |
+| | Retomar oportunidade parada | Oportunidade em aberto no funil sem movimentação há N dias (padrão 15) | Tarefa de retorno; repete a cada período |
+| | Avisar o cliente de documento novo | Documento compartilhado no portal | Um e-mail por cliente com acesso ao portal, listando os documentos |
+| | Pedido de acesso esquecido | Pedido de acesso pendente há N dias (padrão 2) | Lembra os administradores |
+| | Convite do portal expirado | Convite expira sem uso | Avisa quem convidou |
+
+- **Avisos:** os avisos à equipe aparecem no botão **Avisos** (ícone de caixa de entrada, ao lado do sino), com contador e "Marcar todos como lidos", e também chegam por e-mail quando o envio estiver configurado. Cada pessoa vê só os seus. Tabela `avisos`.
+- **Horário comercial:** e-mails a **clientes** só saem em dias úteis (sem fim de semana nem os dias sem expediente cadastrados pelo escritório), das 8h às 18h. Fora disso, nada é reservado e o envio acontece no próximo horário. Ajuste com `AUTOMACOES_HORARIO_CLIENTE=8-18` no `.env`.
+- **Tarefas:** toda tarefa precisa de responsável; quando a regra não define um e o processo não tem, a tarefa vai para o administrador do escritório.
+- O servidor confere as regras ligadas **a cada 15 minutos** (e há o botão **Executar agora**, no máximo uma vez por minuto). Cada ação é registrada em `automacoes_execucoes` com chave única: **nunca se repete**, nem com o servidor reiniciado. O histórico aparece na tela.
+- As regras de evento só olham o que acontecer **depois de ligadas** (não disparam lote antigo) e todas ficam pausadas se a assinatura do escritório não estiver em dia.
+- "Movimentação" do processo = publicação, prazo, compromisso, documento ou alteração registrada na auditoria.
+- Falha de envio de e-mail fica registrada como **Falhou** no histórico e não é repetida (evita mensagem em dobro).
+- Variável opcional `AUTOMACOES_ATIVAS=false` desliga a rodada automática.
+- **Só para testes:** `AUTOMACOES_IGNORAR_ASSINATURA=true` deixa as automações (tela e rodada) funcionarem mesmo com a assinatura vencida. Não use em produção; volte para `false` depois dos testes.
+
+**Migrações obrigatórias:** `migracao_automacoes_2026_12_21.sql` e `migracao_avisos_2026_12_21.sql` (faça backup e rode `npm run migrar -- --arquivo NOME.sql` para cada uma).
+
+**Conta limitada do MySQL:** o servidor deve usar uma conta só com `SELECT, INSERT, UPDATE, DELETE` no banco do sistema (`DB_USER`/`DB_PASSWORD` no `.env`). A conta administrativa (root), que cria tabelas e faz backup, fica em `backend/.env.migracao` (fora do git, mesmo formato: `DB_USER=` e `DB_PASSWORD=`). `npm run migrar`, `npm run backup:migracao` e os testes `test:e2e` usam o `.env.migracao` automaticamente; sem ele, usam o `.env`. Para criar a conta da aplicação:
+
+```sql
+CREATE USER 'lexmanager_app'@'localhost' IDENTIFIED BY 'uma-senha-forte';
+GRANT SELECT, INSERT, UPDATE, DELETE ON lexmanager_express.* TO 'lexmanager_app'@'localhost';
+```
+
+## Novidades de 02/12/2026 — publicações do DJEN
+
+**Publicações** (menu *Gestão jurídica*): o sistema busca no **Diário de Justiça Eletrônico Nacional (DJEN)**, pela API pública e gratuita do CNJ, as intimações e comunicações das OABs cadastradas pelo escritório.
+
+- Cadastre a OAB de cada advogado (número + UF) na própria tela. A primeira busca traz os últimos 30 dias; depois o sistema busca sozinho **a cada 6 horas** (e há o botão **Buscar agora**, no máximo a cada 5 minutos).
+- Cada publicação entra **uma vez só** e é **ligada ao processo** quando o número confere (também as que chegaram antes de o processo ser cadastrado).
+- Lista **Não lidas / Todas**, busca no texto, **marcar como lida** (fica registrado quem leu), **Criar prazo** (abre o prazo novo já com processo, título e origem preenchidos) e **Ver no tribunal** (só links `https` de domínios `.jus.br`).
+- O número de não lidas aparece no item do menu.
+- **Sigilo:** publicação de processo sigiloso só aparece para o responsável e o administrador; o estagiário vê só as dos próprios processos. Financeiro não acessa. Cadastrar OAB, buscar agora e ligar a processo: administrador e advogado.
+- O texto do Diário é guardado como texto puro (sem HTML) e sempre exibido escapado.
+- É um apoio: **não substitui a leitura do Diário nem a conferência nos autos**.
+- Variável opcional `DJEN_SINCRONIZACAO_ATIVA=false` desliga a busca automática. Sem OAB cadastrada, o servidor não faz nenhuma chamada ao CNJ.
+
+**Migrações obrigatórias do DJEN:** `migracao_publicacoes_djen_2026_12_02.sql` cria as tabelas; `migracao_djen_cursor_2026_12_03.sql` adiciona os cursores de retomada. Ambas entram no fluxo normal de `npm run migrar`; ao atualizar um banco existente, faça backup e aplique a nova migração explicitamente.
 ## Novidades de 26/11/2026 — página inicial nova, Pessoas e telas juntadas
 
 **Página inicial (`index.html`)** refeita com o método scroll-craft: a página é o próprio LexManager funcionando com dados fictícios (rótulo "Demonstração · dados fictícios"). Ao rolar, a intimação vira prazo em dias úteis, o contrato vira parcelas e, no ponto alto, a mesma tela passa para a visão do cliente: tudo o que o portal não mostra é **lacrado**, com a mesma regra do servidor (`backend/src/routes/portal.ts`). O botão **Ver como Escritório / Cliente** no topo faz o mesmo na hora. O campo "Nome do seu escritório", no fim, abre o cadastro já preenchido (guardado só na aba, nunca na URL). Arquivos: `index.html`, `css/inicio.css`, `js/inicio.js` e o motor `js/scrollcraft.js` + `css/scrollcraft.css` (MIT, licença em `js/scrollcraft.LICENSE.txt`; não editar o motor). Com "reduzir movimento" ligado, tudo aparece completo, sem animação de posição.

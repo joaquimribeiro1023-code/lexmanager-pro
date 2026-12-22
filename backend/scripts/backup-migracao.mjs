@@ -2,10 +2,10 @@ import {existsSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawn} from 'node:child_process';
 import {createGzip} from 'node:zlib';
-import {backendDir,conexaoBanco} from './lib/ambiente.mjs';
+import {backendDir,conexaoAdministrativa} from './lib/ambiente.mjs';
 import {loadBackupKey,createPrivateDirectory,encryptStream,hashFile} from './lib/backup-crypto.mjs';
 
-const config=conexaoBanco();
+const config=conexaoAdministrativa();
 if(!/^[A-Za-z0-9_]{1,64}$/.test(config.database))throw Error('DB_NAME inválido.');
 const backupRoot=join(backendDir,'.migration-backups');
 // Refuse missing/insecure key before starting mysqldump.

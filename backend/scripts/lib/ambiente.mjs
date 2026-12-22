@@ -9,6 +9,14 @@ dotenv.config({path: arquivoAmbiente});
 for (const nome of ['DB_PASSWORD','JWT_SECRET','MFA_ENCRYPTION_KEY','SMTP_PASSWORD','RESEND_API_KEY','MP_ACCESS_TOKEN','MP_WEBHOOK_SECRET','DATAJUD_API_KEY']) {
   if (process.env[`${nome}_FILE`] && !process.env[nome]) process.env[nome] = readFileSync(process.env[`${nome}_FILE`], 'utf8').replace(/\r?\n$/, '');
 }
+// Conta administrativa (cria tabelas, faz backup): fica em backend/.env.migracao, fora do git.
+// O servidor usa só DB_USER do .env, com SELECT/INSERT/UPDATE/DELETE. Sem o arquivo, vale o .env.
+export const arquivoAdministrativo = join(backendDir, '.env.migracao');
+export function conexaoAdministrativa(overrides = {}) {
+  let admin = {};
+  try {admin = dotenv.parse(readFileSync(arquivoAdministrativo));} catch {}
+  return conexaoBanco({...(admin.DB_USER ? {user: admin.DB_USER.trim(), password: admin.DB_PASSWORD || ''} : {}), ...overrides});
+}
 export function conexaoBanco(overrides = {}) {
   return {
     host: process.env.DB_HOST?.trim() || '127.0.0.1', port: Number(process.env.DB_PORT || 3306),

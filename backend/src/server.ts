@@ -29,6 +29,11 @@ import cobranca from './routes/cobranca.js';
 import legislacao from './routes/legislacao.js';
 import relatorios from './routes/relatorios.js';
 import preferencias from './routes/preferencias.js';
+import publicacoes from './routes/publicacoes.js';
+import automacoes from './routes/automacoes.js';
+import avisos from './routes/avisos.js';
+import {iniciarAutomacoes} from './services/automacoes.js';
+import {iniciarSincronizacaoDjen} from './services/djen.js';
 import {iniciarNotificacoes} from './services/notificacoes.js';
 import {iniciarConciliacaoCobranca} from './services/conciliacaoCobranca.js';
 import {verificarEsquema} from './config/esquema.js';
@@ -274,6 +279,9 @@ app.use('/api/v1/tribunais', tribunais);
 app.use('/api/v1/legislacao', legislacao);
 app.use('/api/v1/relatorios', relatorios);
 app.use('/api/v1/preferencias', preferencias);
+app.use('/api/v1/publicacoes', publicacoes);
+app.use('/api/v1/automacoes', automacoes);
+app.use('/api/v1/avisos', avisos);
 
 // ==========================================
 // PORTAL DO CLIENTE
@@ -482,6 +490,9 @@ const servidor = app.listen(port, () => {
   const notificacoesProntas=iniciarNotificacoes();
   pararServicos.push(async()=>{const parar=await notificacoesProntas;if(parar)await parar();});
   pararServicos.push(iniciarConciliacaoCobranca());
+  // Publicações do DJEN: só consulta o CNJ quando há OAB cadastrada (e após a migração).
+  pararServicos.push(iniciarSincronizacaoDjen());
+  pararServicos.push(iniciarAutomacoes());
 
 });
 

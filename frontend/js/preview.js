@@ -3,7 +3,7 @@
 const PERMISSOES_PAGINAS=Object.fromEntries([
  'dashboard','processos','clientes','agenda','prazos','assistente-prazos','consulta-tribunais',
  'legislacao','tarefas','documentos','administracao','financeiro','usuarios','aprovacoes',
- 'portal-admin','assinatura','perfil','horas','contratos','oportunidades','relatorios'
+ 'portal-admin','assinatura','perfil','horas','contratos','oportunidades','relatorios','publicacoes','automacoes'
 ].map(pagina=>[pagina+'.html',['ADMIN']]));
 function usuarioAtual(){return {id:1,escritorioId:1,escritorioNome:'Escritório Demonstração',nome:'Marina Almeida',papel:'ADMIN',email:'marina@example.test'};}
 function paginaInicialPorPapel(){return 'preview.html';}
@@ -19,6 +19,9 @@ async function api(rota){
  if(rota==='/aprovacoes/contador')return {pendentes:0};
  // Demonstração: favoritos ficam só neste navegador (nada é salvo em conta).
  if(rota==='/preferencias/favoritos')return {favoritos:[],salvos:false};
+ if(rota==='/publicacoes/contador')return {naoLidas:3};
+ if(rota==='/avisos/contador')return {naoLidos:2};
+ if(rota==='/avisos')return {naoLidos:2,itens:[{id:2,titulo:'Prazo vencido: Contestação',texto:'O prazo do processo DEMO-001 venceu ontem e continua em aberto.',link:'prazos.html',lido_em:null,criado_em:dataExemplo(0,'08:00:00')},{id:1,titulo:'Nova publicação — processo DEMO-002',texto:'Chegou uma publicação do DJEN em um processo sob sua responsabilidade.',link:'publicacoes.html',lido_em:null,criado_em:dataExemplo(-1,'14:30:00')}]};
  if(rota!=='/dashboard')throw Error('Esta demonstração não acessa serviços reais.');
  return {clientes:73,processos:128,prazos:6,prazosVencidos:1,tarefas:14,tarefasVencidas:2,audienciasMes:18,receitaMes:48250,
   recentes:[

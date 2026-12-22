@@ -3,16 +3,16 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import mysql from 'mysql2/promise';
-import {backendDir, conexaoBanco} from './lib/ambiente.mjs';
+import {backendDir, conexaoAdministrativa} from './lib/ambiente.mjs';
 import {separarSql, sqlParaBanco} from './lib/sql.mjs';
 
 // O consolidado revisado de 07/11/2026 substitui o instalador de 2026 e as quatro
 // migrações posteriores (notificações, MFA, cobrança, autocadastro), que não estão
 // mais em database/. Bancos com o histórico antigo continuam reconhecidos.
-export const arquivosMigracao = ['lexmanager_completo_revisado_2026_11_07.sql', 'migracao_mfa_email_2026_11_17.sql', 'migracao_honorarios_horas_crm_2026_11_23.sql', 'migracao_favoritos_menu_2026_11_26.sql'];
+export const arquivosMigracao = ['lexmanager_completo_revisado_2026_11_07.sql', 'migracao_mfa_email_2026_11_17.sql', 'migracao_honorarios_horas_crm_2026_11_23.sql', 'migracao_favoritos_menu_2026_11_26.sql', 'migracao_publicacoes_djen_2026_12_02.sql', 'migracao_djen_cursor_2026_12_03.sql', 'migracao_automacoes_2026_12_21.sql', 'migracao_avisos_2026_12_21.sql'];
 const basesReconhecidas = ['lexmanager_completo_revisado_2026_11_07.sql', 'lexmanager_completo_2026.sql'];
 
-export async function aplicarMigracoes({arquivos = [], instalar = false, status = false, config = conexaoBanco(), log = console.log} = {}) {
+export async function aplicarMigracoes({arquivos = [], instalar = false, status = false, config = conexaoAdministrativa(), log = console.log} = {}) {
   const banco = config.database;
   if (!/^[A-Za-z0-9_]{1,64}$/.test(banco || '')) throw Error('DB_NAME inválido.');
   if (!status && !instalar && !arquivos.length) throw Error('Selecione --instalar (banco vazio) ou --arquivo NOME.sql. Faça backup antes de atualizar.');
