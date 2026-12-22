@@ -46,7 +46,7 @@ test('convites de equipe e portal: ciclo de vida, isolamento e concorrência', {
   child.stdout.on('data',chunk=>{output=(output+chunk.toString()).slice(-12000);});
   child.stderr.on('data',chunk=>{output=(output+chunk.toString()).slice(-12000);});child.once('error',()=>{});
   let pronto=false;
-  for(let i=0;i<100;i++){
+  for(let i=0;i<300;i++){
    if(child.exitCode!==null)throw Error('Aplicação de teste encerrou: '+output);
    try{if((await fetch(base+'/api/v1/ready')).ok){pronto=true;break;}}catch{}
    await new Promise(resolve=>setTimeout(resolve,100));

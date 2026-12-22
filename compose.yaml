@@ -44,6 +44,8 @@ services:
       NODE_ENV: production
       DB_HOST: db
       DB_PORT: "3306"
+      # Rede interna isolada (database, internal: true): o mysql2 pode pedir a chave RSA do MySQL ali.
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
       DB_NAME: lexmanager_express
       DB_USER: root
       DB_PASSWORD_FILE: /run/secrets/mysql_root_password
@@ -89,6 +91,8 @@ services:
       STORAGE_DIR: /app/backend/arquivos_privados
       DB_HOST: db
       DB_PORT: "3306"
+      # Rede interna isolada (database, internal: true): o mysql2 pode pedir a chave RSA do MySQL ali.
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
       DB_NAME: lexmanager_express
       DB_USER: lexmanager_app
       DB_PASSWORD_FILE: /run/secrets/mysql_app_password

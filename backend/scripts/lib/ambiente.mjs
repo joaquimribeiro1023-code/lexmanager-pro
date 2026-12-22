@@ -17,8 +17,19 @@ export function conexaoAdministrativa(overrides = {}) {
   try {admin = dotenv.parse(readFileSync(arquivoAdministrativo));} catch {}
   return conexaoBanco({...(admin.DB_USER ? {user: admin.DB_USER.trim(), password: admin.DB_PASSWORD || ''} : {}), ...overrides});
 }
+// Mesma regra de backend/src/config/database.ts (chaveServidorMysql): chave do MySQL fixada,
+// MySQL na própria máquina ou permissão explícita para rede privada isolada.
+export function chaveServidorMysql(host, env = process.env) {
+  if (env.DB_SSL === 'true') return {};
+  const arquivo = env.DB_SERVER_PUBLIC_KEY_FILE?.trim();
+  if (arquivo) return {serverPublicKey: readFileSync(arquivo, 'utf8')};
+  const alvo = String(host || '127.0.0.1').trim().toLowerCase();
+  if (['127.0.0.1', 'localhost', '::1'].includes(alvo) || env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true') return {allowPublicKeyRetrieval: true};
+  return {};
+}
 export function conexaoBanco(overrides = {}) {
   return {
+    ...chaveServidorMysql(overrides.host || process.env.DB_HOST?.trim() || '127.0.0.1'),
     host: process.env.DB_HOST?.trim() || '127.0.0.1', port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER?.trim(), password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME?.trim() || 'lexmanager_express', connectTimeout: 10000,

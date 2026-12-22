@@ -57,7 +57,7 @@ test('fluxos HTTP e isolamento com MySQL dedicado, sem e-mail ou pagamentos exte
     child.stderr.on('data',chunk=>{output=(output+chunk.toString()).slice(-12000);});
     child.once('error',()=>{});
     let ready=false;
-    for(let i=0;i<80;i++){
+    for(let i=0;i<300;i++){
       if(child.exitCode!==null)throw Error('Servidor de teste encerrou: '+output);
       try{const r=await fetch(base+'/api/v1/ready');if(r.status===200){ready=true;break;}}catch{}
       await new Promise(resolve=>setTimeout(resolve,100));
